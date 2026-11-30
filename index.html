@@ -55,7 +55,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 button{font:inherit;color:inherit;cursor:pointer}
 #top button{width:48px;height:44px;border-radius:10px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.3);font:700 13px Oswald,Impact,sans-serif}
 #top button.on{background:var(--y);color:#000}
-#act{position:fixed;z-index:5;right:calc(var(--sr) + 12px);bottom:calc(var(--sb) + 12px);width:calc(var(--b)*2.75);height:calc(var(--b)*3.15)}
+#act{position:fixed;z-index:5;right:calc(var(--sr) + 12px);bottom:calc(var(--sb) + 12px);width:calc(var(--b)*3.3);height:calc(var(--b)*3.15)}
 .ab{position:absolute;border-radius:50%;display:grid;place-content:center;text-align:center;background:rgba(10,10,12,.5);border:2px solid rgba(255,255,255,.4);box-shadow:inset 0 -4px 0 rgba(0,0,0,.35);font-weight:700;font-size:clamp(11px,3.2vmin,15px);line-height:1.05;touch-action:none}
 .ab small{display:block;font:500 9px Oswald,sans-serif;opacity:.65;letter-spacing:.08em}
 .ab.on{background:rgba(242,194,0,.85);color:#000;border-color:#fff;transform:scale(.94)}
@@ -64,9 +64,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 #bK{right:calc(var(--b)*.12);bottom:calc(var(--b)*1.45);width:var(--b);height:var(--b)}
 #bG{right:calc(var(--b)*1.5);bottom:0;width:var(--b);height:var(--b)}
 #bD{right:calc(var(--b)*1.32);bottom:calc(var(--b)*1.18);width:calc(var(--b)*.92);height:calc(var(--b)*.92)}
+#bR{right:calc(var(--b)*2.42);bottom:calc(var(--b)*1.02);width:calc(var(--b)*.88);height:calc(var(--b)*.88);border-color:rgba(255,200,120,.7)}
+#spd{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,0) 0deg 5deg,rgba(255,255,255,.16) 5deg 6deg);-webkit-mask-image:radial-gradient(circle,transparent 38%,#000 80%);mask-image:radial-gradient(circle,transparent 38%,#000 80%)}
 #bW{right:calc(var(--b)*2.02);bottom:calc(var(--b)*2.12);width:calc(var(--b)*.8);height:calc(var(--b)*.8);border-color:rgba(120,200,255,.6);font-size:clamp(10px,2.8vmin,13px)}
 .ab.hl{background:rgba(60,160,255,.55);border-color:#bfe3ff;animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.08)}}
-#wp{position:fixed;z-index:4;right:calc(var(--sr) + 16px + var(--b)*2.6);bottom:calc(var(--sb) + 16px);min-width:96px;font-size:12px;background:rgba(0,0,0,.5);padding:5px 9px;border-left:3px solid #7cc4ff;pointer-events:none}
+#wp{position:fixed;z-index:4;right:calc(var(--sr) + 16px + var(--b)*3.4);bottom:calc(var(--sb) + 16px);min-width:96px;font-size:12px;background:rgba(0,0,0,.5);padding:5px 9px;border-left:3px solid #7cc4ff;pointer-events:none}
 #wp i{display:block;height:4px;margin-top:4px;background:rgba(255,255,255,.18)}#wp b{display:block;height:100%;background:#7cc4ff;transform-origin:left}#wp.none i{display:none}
 #bH{right:calc(var(--b)*.9);bottom:calc(var(--b)*2.32);width:calc(var(--b)*.86);height:calc(var(--b)*.86);border-color:rgba(255,90,90,.75)}
 .ov{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(5,6,9,.82);padding:calc(var(--st) + 16px) calc(var(--sr) + 16px) calc(var(--sb) + 16px) calc(var(--sl) + 16px);touch-action:none}
@@ -104,6 +106,7 @@ td+td{text-align:right;font-family:Oswald,sans-serif}
   <div id="hint">拳が赤く光ったら攻撃の合図 ― ガードか回避。画面端の赤い矢印は背後からの攻撃</div>
 </div>
 <div id="vig"></div>
+<div id="spd"></div>
 <div id="fl"></div>
 <div id="stick"><div id="knob"></div></div>
 <div id="top"><button data-b="view" id="bV" class="num">TPS</button><button data-b="pause" aria-label="ポーズ">II</button></div>
@@ -113,6 +116,7 @@ td+td{text-align:right;font-family:Oswald,sans-serif}
   <div class="ab" id="bG" data-b="guard">ガード<small>GUARD</small></div>
   <div class="ab" id="bD" data-b="dodge">回避<small>DODGE</small></div>
   <div class="ab" id="bH" data-b="heavy">強攻撃<small>HEAVY</small></div>
+  <div class="ab" id="bR" data-b="grab">掴む<small>GRAB</small></div>
   <div class="ab cd" id="bW" data-b="pick">拾う<small>WEAPON</small></div>
 </div>
 <div id="wp" class="none"><span id="wpN">素手</span><i><b id="wpB"></b></i>
@@ -126,13 +130,14 @@ td+td{text-align:right;font-family:Oswald,sans-serif}
     <div>パンチ連打：3段コンボ</div><div>キック：前蹴り（倒れた敵にも）</div>
     <div>強攻撃：溜めて吹っ飛ばす</div><div>構え中の敵を殴る：カウンター</div>
     <div>拾う：武器を拾う・持ち替え</div><div>武器は使うと壊れる</div>
-    <div>ガード＋パンチ：掴む</div><div>掴み中 パンチ：膝蹴り／キック：投げ</div>
+    <div>掴む：敵を掴む（もう一度で放す）</div><div>掴み中 パンチ：膝蹴り／キック：投げ</div>
+    <div>攻撃ボタン：離れた敵へダッシュ</div><div>ダッシュ中は無敵</div>
     <div>ガード長押し：防御</div><div>回避：無敵ステップ</div>
     <div>TPS/FPS：視点切替</div><div>II：天候・画質・ステータス</div>
   </div>
   <p class="sub num" id="recLine" style="margin:0 0 12px"></p>
   <button class="go" id="goBtn">START</button>
-  <p class="note">横画面推奨。マナーモード中は音が出ません。PC：WASD・ドラッグ・J パンチ・K キック・I 強攻撃・E 拾う・L ガード・Space 回避・V 視点。</p>
+  <p class="note">横画面推奨。マナーモード中は音が出ません。PC：WASD・ドラッグ・J パンチ・K キック・I 強攻撃・G 掴む・E 拾う・L ガード・Space 回避・V 視点。</p>
 </div></div>
 
 <div class="ov hide" id="pauseOv"><div class="card">
@@ -586,6 +591,7 @@ const POSE={
  wBack:P({dy:-.08,dz:.08,spine:[.08,-.55],head:[0,.45],uaL:GL_,faL:[-1.8],uaR:[0,-.6,-1.3],faR:[-.15],...LEGS}),
  wRaise:P({dy:-.06,spine:[-.15,.15],head:[-.1],uaL:[-2.6,-.2],faL:[-.9],uaR:[-2.9,.2],faR:[-.9],thL:[-.3,0,.03],shL:[.35],thR:[.25,0,-.03],shR:[.35]}),
  wSmash:P({dy:-.18,dz:.15,spine:[.42,.05],head:[.1],uaL:[-1.3,-.2],faL:[-.6],uaR:[-1.15,.15],faR:[-.1],thL:[-.6,0,.03],shL:[.7],thR:[.4,0,-.03],shR:[.5]}),
+ dash:P({dy:-.16,dz:.1,spine:[.5],head:[-.35],uaL:[-.4,0,.35],faL:[-1.3],uaR:[-.4,0,-.35],faR:[-1.3],thL:[-1.1],shL:[1.2],thR:[.5],shR:[.7]}),
  clinch:P({dy:-.08,spine:[.25],head:[.1],uaL:[-1.35,-.2,-.1],faL:[-.7],uaR:[-1.35,.2,.1],faR:[-.7],...LEGS}),
  knee:P({dy:-.04,dz:.06,spine:[.35],head:[.2],uaL:[-1.2,-.2],faL:[-.9],uaR:[-1.2,.2],faR:[-.9],thL:[.1],shL:[.2],thR:[-1.55],shR:[1.7]}),
  throwP:P({dy:-.15,spine:[.3,-1.1],head:[0,.6],uaL:[-1.1,-.9,.3],faL:[-.5],uaR:[-1.5,.9,-.3],faR:[-.4],thL:[-.5,0,.1],shL:[.6],thR:[.3,0,-.1],shR:[.6]}),
@@ -720,6 +726,7 @@ const SFX={ctx:null,noise:null,out:null,rainG:null,
  boom(){if(!this.ctx)return;this.tone('sawtooth',55,30,1.2,.5);this.tone('sine',40,25,1.4,.9);this.nz('lowpass',400,60,1,.6)},
  shout(){if(!this.ctx)return;this.tone('sawtooth',210,150,.22,.12);this.nz('bandpass',800,600,.2,.25,3)},
  weapon(t,v){if(!this.ctx)return;if(t==='metal'){this.tone('square',900,650,.12*v+.05,.1*v);this.nz('highpass',3000,1500,.15*v,.4*v)}else if(t==='wood'){this.nz('bandpass',1400,700,.08,.5*v,2);this.tone('triangle',320,200,.06,.25*v)}else this.nz('highpass',4000,2500,.06,.3*v)},
+ dash(){if(!this.ctx)return;this.nz('bandpass',200,1800,.22,.35,.7);this.tone('sine',120,260,.15,.12)},
  deny(){if(!this.ctx)return;this.tone('square',160,120,.08,.08)}};
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
@@ -886,17 +893,27 @@ function thrownUpdate(e){const P=e.rag.P;
  if(!e.rag.landed&&e.rag.t>.15&&P[1]<ground(P[0],P[2])+.3){e.rag.landed=true;const dmg=Math.round(14*PL.atk/10);e.hp-=dmg;PL.dealt+=dmg;floatTxt(dmg,e.pos[0],1.2,e.pos[2],'#f2c200',22);
   SFX.ko();shake=Math.max(shake,.3);hitstop=Math.max(hitstop,.08);buzz(30);burst(P[0],.2,P[2],8,3);if(e.hp<=0)koEnemy(e,0,0)}}
 
+const DASH={dur:.6,act:[.55,.6]};
+function reachFor(k){if(k==='grab')return 1.25;if(k==='kick')return 1.65;if(PL.wpn&&k!=='kick')return PL.wpn.def.reach;return k==='heavy'?1.5:1.3}
+function tryDash(k){const wishA=Math.hypot(inp.wx,inp.wz)>.3?Math.atan2(inp.wx,inp.wz):PL.face;const low=k==='kick';
+ const t=view==='tp'?nearestTarget(wishA,7.5,1.6,low):nearestTarget(PL.face,7.5,.5,low);if(!t||(k==='grab'&&t.st==='down'))return false;
+ const d=Math.hypot(t.pos[0]-PL.pos[0],t.pos[2]-PL.pos[2]);if(d<=reachFor(k)+.15)return false;
+ PL.act={k:'dash',t:0,tgt:t,next:k,d:DASH};PL.face=Math.atan2(t.pos[0]-PL.pos[0],t.pos[2]-PL.pos[2]);PL.inv=1;SFX.dash();fovKick=-.12;spdFx=1;
+ burst(PL.pos[0],.15,PL.pos[2],6,2);return true}
+let spdFx=0;
 const GRAB={dur:.35,act:[.12,.2]},KNEE={dur:.38,act:[.14,.2]},THROW={dur:.6,act:[.22,.5]};
 /* ================= player ================= */
 const _p=[0,0,0];
 const alive=e=>!e.koed;
 function nearestTarget(dirAng,maxD,maxA,allowDown){let best=null,bd=1e9;for(const d of ENEMIES){if(!alive(d)||(!allowDown&&d.st==='down'))continue;const dx=d.pos[0]-PL.pos[0],dz=d.pos[2]-PL.pos[2],dist=Math.hypot(dx,dz);
  if(dist>maxD)continue;const a=Math.abs(angDiff(dirAng,Math.atan2(dx,dz)));if(a>maxA)continue;const sc=dist+a*1.2;if(sc<bd){bd=sc;best=d}}return best}
-function canStart(k){if(PL.ko>0)return false;const a=PL.act;if(!a)return true;if(a.k==='hit')return false;if(k==='dodge'&&PL.dodgeCD>0)return false;if(a.k==='dodge')return a.t>=.27;const d=a.d||ATK[a.k];return a.t>=d.act[1]+(k==='dodge'?0:.02)}
-function startAct(k){
- if(PL.grab&&k==='grab')k='punch';
+function canStart(k){if(PL.ko>0)return false;const a=PL.act;if(!a)return true;if(a.k==='hit'||a.k==='dash')return false;if(k==='dodge'&&PL.dodgeCD>0)return false;if(a.k==='dodge')return a.t>=.27;const d=a.d||ATK[a.k];return a.t>=d.act[1]+(k==='dodge'?0:.02)}
+function startAct(k,noDash){
+ if(k==='grab'&&PL.grab){releaseGrab(true);return}
+ if(k==='grab'&&PL.wpn)return;
+ if(!noDash&&k!=='dodge'&&!PL.grab&&tryDash(k))return;
  if(PL.grab){if(k==='punch'){PL.act={k:'knee',t:0,id:++atkId,d:KNEE};return}if(k==='kick'||k==='heavy'){PL.act={k:'throw',t:0,id:++atkId,d:THROW};return}if(k==='dodge')releaseGrab(true)}
- if(k==='grab'){if(PL.grab||PL.wpn)k='punch';else{PL.act={k:'grab',t:0,id:++atkId,d:GRAB};SFX.whoosh(.6);return}}
+ if(k==='grab'){PL.act={k:'grab',t:0,id:++atkId,d:GRAB};SFX.whoosh(.6);return}
  if(k==='dodge'){let dx=inp.wx,dz=inp.wz;if(Math.hypot(dx,dz)<.2){dx=-Math.sin(PL.face);dz=-Math.cos(PL.face)}const l=Math.hypot(dx,dz);
   PL.dodgeDir[0]=dx/l;PL.dodgeDir[1]=dz/l;PL.act={k:'dodge',t:0};PL.inv=0;SFX.dodge();return}
  let kind=k==='kick'?'kick':k==='heavy'?'heavy':'jab';const WD=PL.wpn&&k!=='kick'?PL.wpn.def:null;
@@ -911,6 +928,7 @@ function enemyReact(kind){for(const e of ENEMIES){if(e.st!=='circle'&&e.st!=='en
  if(dist>2.6||Math.abs(angDiff(PL.face,Math.atan2(dx,dz)))>.9)continue;const r=Math.random();
  if(r<e.S.guard){e.st='guard';e.ft=0;e.gT=.55}else if(r<e.S.guard+e.S.dodge){e.st='dodge';e.ft=0;e.side=Math.random()<.5?-1:1}}}
 function hurtPlayer(src,dmg){if(PL.ko>0||state!=='play')return;const dx=src.pos[0]-PL.pos[0],dz=src.pos[2]-PL.pos[2],dist=Math.hypot(dx,dz)||1;
+ if(PL.act&&PL.act.k==='dash'&&PL.inv>0)return;
  if(PL.act&&PL.act.k==='dodge'&&PL.inv>0){floatTxt('回避!',PL.pos[0],1.9,PL.pos[2],'#7fe7ff',20);return}
  const facing=Math.sin(PL.face)*dx/dist+Math.cos(PL.face)*dz/dist;
  if(PL.guard&&facing>.25){const chip=dmg*(src.wpn?.25:.12);PL.hp-=chip;PL.taken+=chip;PL.vx-=dx/dist*2.2;PL.vz-=dz/dist*2.2;
@@ -937,6 +955,9 @@ function updatePlayer(dt){
  if(a){a.t+=dt;
   if(a.k==='dodge'){const u=Math.min(1,a.t/.38),v=17*Math.pow(1-u,1.5);tvx=PL.dodgeDir[0]*v;tvz=PL.dodgeDir[1]*v;k=60;PL.inv=(a.t>.02&&a.t<.27)?1:0;
    blend(PL.T,POSE.stance,POSE.dodge,Math.sin(Math.min(1,a.t/.42)*Math.PI));if(a.t>=.42){PL.act=null;PL.dodgeCD=.35}}
+  else if(a.k==='dash'){const t=a.tgt;if(!alive(t)||t.st==='held'){PL.act=null;PL.inv=0}else{const dx=t.pos[0]-PL.pos[0],dz=t.pos[2]-PL.pos[2],dist=Math.hypot(dx,dz)||.01;PL.face=Math.atan2(dx,dz);
+   if(dist<=reachFor(a.next)-.35||a.t>.55){PL.act=null;PL.inv=0;PL.vx*=.35;PL.vz*=.35;startAct(a.next,true)}else{const sp=Math.min(16,(dist-reachFor(a.next)+.4)/Math.max(dt,.008));tvx=dx/dist*sp;tvz=dz/dist*sp;k=60;PL.inv=1;fovKick=Math.min(fovKick,-.08);spdFx=1}}
+   blend(PL.T,POSE.stance,POSE.dash,1)}
   else if(a.k==='grab'){tvx=tvz=0;k=40;blend(PL.T,POSE.stance,POSE.clinch,easeO(Math.min(1,a.t/.12)));if(!a.done&&a.t>=.12){a.done=true;tryGrab()}if(a.t>=.35)PL.act=null}
   else if(a.k==='knee'){tvx=tvz=0;k=40;blend(PL.T,POSE.clinch,POSE.knee,a.t<.14?easeO(a.t/.14):1-easeI(Math.min(1,(a.t-.14)/.24)));if(!a.done&&a.t>=.14){a.done=true;kneeHit()}if(a.t>=.38)PL.act=null}
   else if(a.k==='throw'){tvx=tvz=0;k=40;blend(PL.T,POSE.clinch,POSE.throwP,easeO(Math.min(1,a.t/.25)));if(!a.done&&a.t>=.22){a.done=true;throwGrab()}if(a.t>=.6)PL.act=null}
@@ -1174,7 +1195,7 @@ function drawBeams(){if(!DBG.beams)return;gl.enable(gl.BLEND);gl.blendFuncSepara
  gl.depthMask(true);gl.disable(gl.BLEND)}
 
 /* ================= HUD ================= */
-const bP=$('bP'),bK=$('bK'),bH=$('bH'),setLbl=(el,t)=>{if(el.dataset.l!==t){el.firstChild.nodeValue=t;el.dataset.l=t}},bW=$('bW'),wpEl=$('wp'),wpN=$('wpN'),wpB=$('wpB'),hpF=$('hpF'),hpL=$('hpL'),hpT=$('hpT'),comboEl=$('combo'),cN=$('cN'),perfEl=$('perf'),vig=$('vig'),tmEl=$('tm'),kcEl=$('kc');let lastHud='',lastTm='',lastKc='';
+const spdEl=$('spd'),bR=$('bR'),bP=$('bP'),bK=$('bK'),bH=$('bH'),setLbl=(el,t)=>{if(el.dataset.l!==t){el.firstChild.nodeValue=t;el.dataset.l=t}},bW=$('bW'),wpEl=$('wp'),wpN=$('wpN'),wpB=$('wpB'),hpF=$('hpF'),hpL=$('hpL'),hpT=$('hpT'),comboEl=$('combo'),cN=$('cN'),perfEl=$('perf'),vig=$('vig'),tmEl=$('tm'),kcEl=$('kc');let lastHud='',lastTm='',lastKc='';
 function project(x,y,z,o){const cw=VP[3]*x+VP[7]*y+VP[11]*z+VP[15];if(cw<=.05)return false;o[0]=((VP[0]*x+VP[4]*y+VP[8]*z+VP[12])/cw*.5+.5)*W;o[1]=(1-((VP[1]*x+VP[5]*y+VP[9]*z+VP[13])/cw*.5+.5))*H;return true}
 const _s=[0,0],_near=[];
 function hud(dt){PL.hpLag=Math.max(PL.hp,PL.hpLag-dt*25);
@@ -1198,7 +1219,8 @@ function hud(dt){PL.hpLag=Math.max(PL.hp,PL.hpLag-dt*25);
   const x=W/2-Math.sin(a)*W*.42,y=H/2-Math.cos(a)*H*.4,el=WARN[wi++];el.style.display='block';el.style.transform=`translate(${x|0}px,${y|0}px) rotate(${(-a*180/Math.PI)|0}deg)`;el.style.opacity=.5+.5*e.tele}
  for(;wi<WARN.length;wi++)WARN[wi].style.display='none';
  $('bD').classList.toggle('cd',PL.dodgeCD>0);
- const g=inp.guard||inp.kg;setLbl(bP,PL.grab?'膝蹴り':g&&!PL.wpn?'掴む':PL.wpn?'振る':'パンチ');setLbl(bK,PL.grab?'投げ':'キック');setLbl(bH,PL.grab?'投げ':'強攻撃');bP.classList.toggle('hl',!!PL.grab||(g&&!PL.wpn));
+ const g=inp.guard||inp.kg;setLbl(bP,PL.grab?'膝蹴り':PL.wpn?'振る':'パンチ');setLbl(bK,PL.grab?'投げ':'キック');setLbl(bH,PL.grab?'投げ':'強攻撃');setLbl(bR,PL.grab?'放す':'掴む');bP.classList.toggle('hl',!!PL.grab);bR.classList.toggle('cd',!!PL.wpn);
+ spdFx=Math.max(0,spdFx-dt*4);spdEl.style.opacity=spdFx.toFixed(2);
  const nw=PL.ko>0?null:nearWeapon(PL,1.5),lbl=nw?'拾う':PL.wpn?'捨てる':'拾う';if(bW.dataset.l!==lbl){bW.firstChild.nodeValue=lbl;bW.dataset.l=lbl}bW.classList.toggle('cd',!nw&&!PL.wpn);bW.classList.toggle('hl',!!nw);
  const wn=PL.wpn?`${PL.wpn.def.name}　${PL.wpn.dur}/${PL.wpn.def.dur}`:nw?`素手（近く：${nw.def.name}）`:'素手';if(wpN.textContent!==wn)wpN.textContent=wn;wpEl.classList.toggle('none',!PL.wpn);if(PL.wpn)wpB.style.transform=`scaleX(${PL.wpn.dur/PL.wpn.def.dur})`}
 
@@ -1234,11 +1256,11 @@ function endPtr(e){if(e.pointerId===stickId){stickId=null;inp.mx=inp.my=0;knob.s
 touchL.addEventListener('pointerup',endPtr);touchL.addEventListener('pointercancel',endPtr);
 for(const b of document.querySelectorAll('[data-b]')){const k=b.dataset.b;
  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();SFX.resume();try{b.setPointerCapture(e.pointerId)}catch(_){}b.classList.add('on');
-  if(k==='guard')inp.guard=true;else if(k==='view')toggleView();else if(k==='pause')pauseGame();else if(state==='play'){if(k==='punch'&&(inp.guard||inp.kg))inp.pr.grab=1;else inp.pr[k]=1}});
+  if(k==='guard')inp.guard=true;else if(k==='view')toggleView();else if(k==='pause')pauseGame();else if(state==='play')inp.pr[k]=1});
  const up=()=>{b.classList.remove('on');if(k==='guard')inp.guard=false};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)}
 const KEYS={};
 addEventListener('keydown',e=>{if(e.repeat)return;KEYS[e.code]=1;const c=e.code;
- if(c==='KeyJ'){if(inp.guard||inp.kg)inp.pr.grab=1;else inp.pr.punch=1}else if(c==='KeyK')inp.pr.kick=1;else if(c==='KeyI')inp.pr.heavy=1;else if(c==='KeyE')inp.pr.pick=1;else if(c==='Space'){inp.pr.dodge=1;e.preventDefault()}else if(c==='KeyV')toggleView();
+ if(c==='KeyJ')inp.pr.punch=1;else if(c==='KeyG')inp.pr.grab=1;else if(c==='KeyK')inp.pr.kick=1;else if(c==='KeyI')inp.pr.heavy=1;else if(c==='KeyE')inp.pr.pick=1;else if(c==='Space'){inp.pr.dodge=1;e.preventDefault()}else if(c==='KeyV')toggleView();
  else if(c==='Escape'||c==='KeyP')state==='play'?pauseGame():resume();else if(c==='Enter'&&(state==='title'||state==='result'))go();keyAxes()});
 addEventListener('keyup',e=>{KEYS[e.code]=0;keyAxes()});
 function keyAxes(){inp.kx=(KEYS.KeyD||KEYS.ArrowRight?1:0)-(KEYS.KeyA||KEYS.ArrowLeft?1:0);inp.ky=(KEYS.KeyW||KEYS.ArrowUp?1:0)-(KEYS.KeyS||KEYS.ArrowDown?1:0);if(inp.kx&&inp.ky){inp.kx*=.7071;inp.ky*=.7071}inp.kg=!!KEYS.KeyL}
