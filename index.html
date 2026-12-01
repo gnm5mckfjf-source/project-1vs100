@@ -31,9 +31,19 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .bar i{background:var(--r)}.bar.st i{background:var(--y)}.bar.st.low i{background:#ff6a00}
 .bar u{background:rgba(255,255,255,.35)}
 #hpT{position:absolute;left:calc(var(--sl) + 14px);top:calc(var(--st) + 34px);font-size:12px;opacity:.85}
-#combo{position:absolute;left:calc(var(--sl) + 16px);top:calc(var(--st) + 74px);opacity:0;transition:opacity .15s}
+#combo{position:absolute;left:calc(var(--sl) + 16px);top:calc(var(--st) + 98px);opacity:0;transition:opacity .15s}
 #combo b{font:700 44px/1 Oswald,Impact,sans-serif;color:var(--y);text-shadow:0 2px 0 #000}
 #combo small{font:700 16px Oswald,Impact,sans-serif;margin-left:4px}
+#xpb{position:absolute;left:calc(var(--sl) + 14px);top:calc(var(--st) + 52px);width:min(34vw,240px);height:4px;background:rgba(255,255,255,.15)}#xpb i{position:absolute;inset:0;background:#7cc4ff;transform-origin:left;transform:scaleX(0)}
+#skc{position:absolute;left:calc(var(--sl) + 14px);top:calc(var(--st) + 62px);display:flex;flex-wrap:wrap;gap:4px;max-width:46vw}
+#skc span{position:relative;font-size:10px;padding:2px 7px 3px;background:rgba(0,0,0,.55);border:1px solid var(--rc);overflow:hidden;white-space:nowrap}#skc span i{position:absolute;inset:0;background:rgba(0,0,0,.6);transform-origin:right}#skc span b{position:relative;font-weight:600}#skc span.rd{box-shadow:0 0 8px var(--rc)}
+#banner{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);text-align:center;opacity:0;transition:opacity .3s;pointer-events:none;width:min(90vw,560px)}#bnA{font:700 38px/1 Oswald,Impact,sans-serif;color:#7cc4ff;text-shadow:0 0 18px rgba(124,196,255,.8),0 2px 0 #000}#bnB{margin-top:8px;font-size:13px;background:rgba(0,0,0,.6);padding:6px 10px}
+#lvfl{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,240,200,.55),rgba(124,196,255,.15) 60%,transparent)}
+#lvOv{background:rgba(5,8,16,.72)}#lvOv .card{width:min(980px,100%)}#lvTitle{font:700 clamp(34px,8vmin,56px)/1 Oswald,Impact,sans-serif;color:#7cc4ff;text-align:center;text-shadow:0 0 20px rgba(124,196,255,.7)}#lvSub{text-align:center;font-size:13px;opacity:.8;margin:6px 0 12px}
+#lvCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:600px){#lvCards{grid-template-columns:1fr}}
+.skc{display:block;text-align:left;padding:12px;border:2px solid var(--rc);border-radius:8px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(0,0,0,.5));min-height:44px;box-shadow:0 0 14px color-mix(in srgb,var(--rc) 45%,transparent)}
+.skc:active{transform:scale(.97)}#lvOv.wait .skc{opacity:.5}
+.skc .rar{font:600 10px Oswald,sans-serif;color:var(--rc);letter-spacing:.08em}.skc .nm{font-size:19px;font-weight:800;margin:2px 0}.skc .lvl{font-size:12px;color:var(--y)}.skc .tx{font-size:13px;margin:6px 0}.skc .cd{font-size:11px;opacity:.7}
 #perf{position:absolute;right:calc(var(--sr) + 14px);top:calc(var(--st) + 62px);font-size:11px;opacity:.6;text-align:right}
 #toast{position:absolute;left:50%;top:calc(var(--st) + 80px);transform:translateX(-50%);background:rgba(0,0,0,.6);padding:6px 14px;border-left:3px solid var(--y);font-size:13px;opacity:0;transition:opacity .25s;white-space:nowrap}
 #hint{position:absolute;left:50%;bottom:calc(var(--sb) + 8px);transform:translateX(-50%);font-size:11px;opacity:.55;white-space:nowrap}
@@ -99,6 +109,9 @@ td+td{text-align:right;font-family:Oswald,sans-serif}
     <div class="bar hp"><u id="hpL"></u><i id="hpF"></i></div>
   </div>
   <div id="hpT" class="num">HP 100 / 100</div>
+  <div id="xpb"><i id="xpF"></i></div>
+  <div id="skc"></div>
+  <div id="banner"><div id="bnA"></div><div id="bnB"></div></div>
   <div id="combo"><b id="cN">0</b><small>HIT</small></div>
   <div id="perf" class="num">FPS --</div>
   <div id="tmbox"><div id="tm" class="num">3:00</div><div id="kc">撃破 0 / 100</div></div>
@@ -106,6 +119,7 @@ td+td{text-align:right;font-family:Oswald,sans-serif}
   <div id="hint">拳が赤く光ったら攻撃の合図 ― ガードか回避。画面端の赤い矢印は背後からの攻撃</div>
 </div>
 <div id="vig"></div>
+<div id="lvfl"></div>
 <div id="spd"></div>
 <div id="fl"></div>
 <div id="stick"><div id="knob"></div></div>
@@ -150,6 +164,8 @@ td+td{text-align:right;font-family:Oswald,sans-serif}
   <table id="stats"></table>
   <button class="go" id="resBtn">再開</button><button class="go alt" id="pvBtn">視点切替</button><button class="go alt" id="quitBtn">試合をやめる</button>
 </div></div>
+
+<div class="ov hide" id="lvOv"><div class="card"><div id="lvTitle">LEVEL UP</div><p id="lvSub"></p><div id="lvCards"></div></div></div>
 
 <div class="ov hide" id="resOv"><div class="card">
   <div id="resRank">-</div><h1 id="resTitle" style="font-size:44px">RESULT</h1><p class="sub">総合ランク・記録はこの端末に保存されます</p>
@@ -248,6 +264,7 @@ const GEO={box:geoBox,quad:geoQuad,sph:geoSph,cyl:geoCyl,head:geoHead,hair:geoHa
  limbB:()=>lathe([[.5,0],[.46,.36],[.38,.5],[.05,.5],[-.3,.42],[-.45,.33],[-.5,0]],14),
  coat:()=>lathe([[-1,.58],[-.5,.53],[0,.46]],18),
  cone:()=>lathe([[0,.5],[1,0]],8),
+ ring:()=>lathe([[0,.44],[0,.5]],40),
  beam:()=>lathe([[-1,1],[0,.07]],20),
  disc:()=>lathe([[0,0],[0,.5]],20),
  bat:()=>lathe([[.5,0],[.5,.42],[.47,.42],[.44,.24],[.1,.28],[-.15,.55],[-.45,.7],[-.5,.5],[-.5,0]],14),
@@ -733,6 +750,7 @@ const SFX={ctx:null,noise:null,out:null,rainG:null,
  weapon(t,v){if(!this.ctx)return;if(t==='metal'){this.tone('square',900,650,.12*v+.05,.1*v);this.nz('highpass',3000,1500,.15*v,.4*v)}else if(t==='wood'){this.nz('bandpass',1400,700,.08,.5*v,2);this.tone('triangle',320,200,.06,.25*v)}else this.nz('highpass',4000,2500,.06,.3*v)},
  glass(){if(!this.ctx)return;this.nz('highpass',5000,2500,.5,.6);this.nz('bandpass',3000,6000,.25,.4,3);for(let i=0;i<5;i++)this.tone('triangle',2500+Math.random()*3000,2000+Math.random()*2000,.08+Math.random()*.2,.05)},
  alarm(){if(!this.ctx)return;const c=this.ctx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='square';for(let i=0;i<20;i++)o.frequency.setValueAtTime(i%2?950:1250,t+i*.3);g.gain.setValueAtTime(.045,t);g.gain.setValueAtTime(.045,t+5.8);g.gain.linearRampToValueAtTime(0,t+6);o.connect(g);g.connect(this.out);o.start(t);o.stop(t+6.05)},
+ levelup(){if(!this.ctx)return;const c=this.ctx,t=c.currentTime;[523,659,784,1047].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.07);g.gain.linearRampToValueAtTime(.12,t+i*.07+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.07+.4);o.connect(g);g.connect(this.out);o.start(t+i*.07);o.stop(t+i*.07+.45)})},
  dash(){if(!this.ctx)return;this.nz('bandpass',200,1800,.22,.35,.7);this.tone('sine',120,260,.15,.12)},
  deny(){if(!this.ctx)return;this.tone('square',160,120,.08,.08)}};
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
@@ -753,7 +771,7 @@ let state='title',view='tp',hitstop=0,shake=0,time=0,wet=SET.weather==='rain'?1:
 const cam={yaw:.5,pitch:.3,dist:3.9,tx:0,ty:1.4,tz:-6,ex:0,ey:2,ez:-9,lx:0,ly:0,lz:1,focus:3.3};
 const PL=mkChar(LOOK_PLAYER,0,-6,0);
 function resetPlayer(){Object.assign(PL,{hp:100,maxHp:100,atk:10,def:10,spd:4.6,rec:1,act:null,guard:false,inv:0,lastHurt:-99,
- combo:0,comboT:0,maxCombo:0,dealt:0,taken:0,buf:null,bufT:0,lastAtk:null,lastAtkT:9,hits:[],tgt:null,dodgeDir:[0,1],ko:0,hpLag:100,vx:0,vz:0,tilt:0,sink:0,flash:0,react:0,wpn:null,grab:null,rag:null,dodgeCD:0,knees:0,grabT:0});
+ combo:0,comboT:0,maxCombo:0,dealt:0,taken:0,buf:null,bufT:0,lastAtk:null,lastAtkT:9,hits:[],tgt:null,dodgeDir:[0,1],ko:0,hpLag:100,vx:0,vz:0,tilt:0,sink:0,flash:0,react:0,dmgMul:1,comboWin:1.6,dashR:7.5,dashSp:16,regenDelay:6,wpn:null,grab:null,rag:null,dodgeCD:0,knees:0,grabT:0});
  const lv=lvOf(REC.exp);PL.lv=lv;PL.atk=10+(lv-1)*.6;PL.def=10+(lv-1)*.5;PL.rec=1+(lv-1)*.04;
  PL.pos[0]=0;PL.pos[2]=-6;PL.pos[1]=0;PL.face=0;PL.cur.set(POSE.stance)}
 resetPlayer();
@@ -893,7 +911,7 @@ function hitBreakables(d){const a=PL.act;if(!a||a.bk)return;const reach=(d.reach
   if(dist>.35&&Math.abs(angDiff(PL.face,Math.atan2(dx,dz)))>(d.arc||.8)+.25)continue;if(b.y0>1.4)continue;
   b.hp-=(d.wdef||d.knock||a.k==='kick')?2:1;hit=true;
   if(b.hp<=0)breakObj(b,Math.sin(PL.face),Math.cos(PL.face),d.knock?1.5:1);else{SFX.weapon(b.mat==='glass'?'blade':'wood',.6);shake=Math.max(shake,.08);floatTxt(b.kind==='glass'||b.kind==='car'||b.kind==='vend'?'ピシッ':'ドン',_c2[0],1.4,_c2[1],'#ddd',14)}}
- if(hit){a.bk=true;if(d.wdef&&PL.wpn)PL.wpn.dur--}}
+ if(hit){a.bk=true;if(d.wdef&&PL.wpn&&!(has('wpnplus')&&Math.random()<.5))PL.wpn.dur--}}
 function ragImpact(c){const g=c.rag,P=g.P,Q=g.Q;for(const i of[0,1,2]){const o=i*3,vx=(P[o]-Q[o])*60,vy=(P[o+1]-Q[o+1])*60,vz=(P[o+2]-Q[o+2])*60,sp=Math.hypot(vx,vy,vz);if(sp<2.6)continue;
  for(const b of BRK){if(!b.alive||P[o]<b.x0-.25||P[o]>b.x1+.25||P[o+2]<b.z0-.25||P[o+2]>b.z1+.25||P[o+1]<b.y0-.2||P[o+1]>b.y1+.2)continue;
   breakObj(b,vx/sp,vz/sp,1.4);if(c!==PL&&!c.koed&&(b.kind==='glass'||b.kind==='car'||b.kind==='vend')){const dm=8;c.hp-=dm;PL.dealt+=dm;floatTxt('叩きつけ '+dm,c.pos[0],1.6,c.pos[2],'#ff9f1c',18);if(c.hp<=0)koEnemy(c,vx/sp,vz/sp)}}}}
@@ -902,6 +920,76 @@ function drawBreakables(pass){const dep=pass==='depth';for(const b of BRK){if(!b
  if(dep){if((b.cx-PL.pos[0])**2+(b.cz-PL.pos[2])**2>900)continue}else if(!inFrustum(b.cx,b.cy,b.cz,b.rad))continue;
  for(const p of b.parts){if(!dep)setMat(curPR,p.mat,0);draw(p.mk,p.M)}}}
 function drawGlass(){setMat(curPR,GLASSMAT,0);gl.uniform1f(curU('uDS'),1);for(const b of BRK){if(!b.alive||b.kind!=='glass')continue;if(!inFrustum(b.cx,1.5,b.cz,b.rad))continue;draw('quad',b.ref.sheen)}}
+
+/* ================= levels & skills ================= */
+const RAR={COMMON:{c:'#c3c7cd',w:50,j:'COMMON'},RARE:{c:'#4dabf7',w:28,j:'RARE'},EPIC:{c:'#b197fc',w:14,j:'EPIC'},LEGENDARY:{c:'#ffb703',w:6,j:'LEGENDARY'},MYTHIC:{c:'#ff4d6d',w:2,j:'MYTHIC'}};
+const SKILLS={
+ shockwave:{name:'衝撃波パンチ',cat:'攻撃',rar:'RARE',type:'special',max:3,cond:'攻撃を5回連続で命中させる',
+  lv:[{t:'小型衝撃波',r:3,dmg:12,kb:5,cd:4},{t:'大型衝撃波',r:4.5,dmg:20,kb:7,cd:4},{t:'覇王衝撃波',r:6,dmg:32,kb:10,cd:3.5}],
+  text:L=>`周囲${L.r}mの敵に${L.dmg}ダメージ＋吹き飛ばしてダウン。周りの物も壊す`},
+ dashplus:{name:'踏み込み強化',cat:'機動',type:'basic',max:1,text:()=>'攻撃ダッシュの距離 7.5m→9.5m、速度+15%'},
+ comboplus:{name:'連撃の型',cat:'攻撃',type:'basic',max:1,text:()=>'コンボが途切れるまでの時間 1.6秒→2.4秒'},
+ throwplus:{name:'投げ極意',cat:'攻撃',type:'basic',max:1,text:()=>'投げのダメージ1.5倍・飛距離+30%'},
+ wpnplus:{name:'武器の扱い',cat:'攻撃',type:'basic',max:1,text:()=>'武器を当てても50%の確率で耐久が減らない'},
+ atkup:{name:'攻撃力強化',cat:'能力',type:'stat',rar:'COMMON',max:99,text:()=>'攻撃力 +10%'},
+ hpup:{name:'体力強化',cat:'能力',type:'stat',rar:'COMMON',max:99,text:()=>'最大HP +20、HPを全回復'},
+ defup:{name:'防御力強化',cat:'能力',type:'stat',rar:'COMMON',max:99,text:()=>'受けるダメージ -8%'},
+ regup:{name:'回復力強化',cat:'能力',type:'stat',rar:'COMMON',max:99,text:()=>'HP自然回復 +60%、回復が始まるまで 6秒→4秒'},
+};
+const BASIC_ORDER=['dashplus','comboplus','throwplus','wpnplus'],STAT_ORDER=['atkup','hpup','defup','regup'];
+const SKILL_RULES={'1v100':'reset'};// 死亡・試合終了時のスキル保持（モード別）。reset=毎試合Lv1から / keep=引き継ぐ
+const XPR={'下っ端':10,'中堅':15,'喧嘩自慢':22,'幹部':30,'特別枠':30,'四天王':80,'総長':0};
+const RUN={mode:'1v100',lv:1,xp:0,sk:{},cd:{},queue:[],log:[],basicI:0,statI:0,pendSW:0};
+const needXP=l=>30+15*(l-1);
+function rewardFor(l){if(l%10===0)return'awaken';const c=(l-2)%4;return c===0?'basic':c===2?'stat':'special'}
+const has=id=>RUN.sk[id]||0;
+function resetRun(){if(SKILL_RULES[RUN.mode]==='reset'){RUN.lv=1;RUN.xp=0;RUN.sk={};RUN.cd={};RUN.basicI=0;RUN.statI=0}RUN.queue.length=0;RUN.log=[];RUN.pendSW=0;FX.length=0;renderChips()}
+function gainXP(n){if(!n||PL.ko>0)return;RUN.xp+=n;while(RUN.xp>=needXP(RUN.lv)){RUN.xp-=needXP(RUN.lv);RUN.lv++;RUN.queue.push(RUN.lv)}if(RUN.queue.length&&state==='play')levelUp()}
+function applySkill(id,src){const n=(RUN.sk[id]||0)+1;RUN.sk[id]=n;RUN.log.push({lv:RUN.lv,id,n,src});
+ if(id==='atkup')PL.atk*=1.1;else if(id==='hpup'){PL.maxHp+=20;PL.hp=PL.maxHp;PL.hpLag=PL.hp}else if(id==='defup')PL.dmgMul*=.92;else if(id==='regup'){PL.rec*=1.6;PL.regenDelay=4}
+ else if(id==='dashplus'){PL.dashR=9.5;PL.dashSp=18.4}else if(id==='comboplus')PL.comboWin=2.4;renderChips()}
+function pickCards(){const pool=[];for(const id in SKILLS){const s=SKILLS[id];if(s.type!=='special')continue;if((RUN.sk[id]||0)>=s.max)continue;pool.push(id)}
+ const out=[];while(out.length<3&&pool.length){let tot=0;for(const id of pool)tot+=RAR[SKILLS[id].rar].w;let r=Math.random()*tot,i=0;for(;i<pool.length;i++){r-=RAR[SKILLS[pool[i]].rar].w;if(r<=0)break}out.push(pool.splice(Math.min(i,pool.length-1),1)[0])}
+ const st=STAT_ORDER.slice().sort(()=>Math.random()-.5);while(out.length<3)out.push(st.shift());return out}
+let lvReady=0;
+function levelUp(){if(!RUN.queue.length){if(state==='levelup'){state='play';last=performance.now();$('lvOv').classList.add('hide')}return}
+ const L=RUN.queue.shift(),kind=rewardFor(L);SFX.levelup();flashFx=1;
+ if(kind==='basic'||kind==='stat'){const id=kind==='basic'?BASIC_ORDER[RUN.basicI++%BASIC_ORDER.length]:STAT_ORDER[RUN.statI++%STAT_ORDER.length];
+  if(kind==='basic'&&has(id)){applySkill(STAT_ORDER[RUN.statI++%STAT_ORDER.length],'auto')}else applySkill(id,'auto');
+  banner(`LEVEL UP  Lv ${L}`,`${kind==='basic'?'基本スキル':'能力強化'}「${SKILLS[RUN.log[RUN.log.length-1].id].name}」を獲得 ― ${SKILLS[RUN.log[RUN.log.length-1].id].text()}`);levelUp();return}
+ state='levelup';bannerT=0;$('banner').style.opacity=0;inp.guard=false;inp.mx=inp.my=0;stickId=camId=null;for(const k in inp.pr)inp.pr[k]=0;
+ $('lvTitle').textContent=`LEVEL UP  Lv ${L}`;$('lvSub').textContent=kind==='awaken'?'覚醒スキルは次の開発段階で追加予定です。今回は特殊スキルから1つ選んでください':'特殊スキルを1つ選んでください（戦闘は一時停止中）';
+ const ids=pickCards(),box=$('lvCards');box.textContent='';
+ for(const id of ids){const s=SKILLS[id],cur=RUN.sk[id]||0,rr=RAR[s.rar||'COMMON'],b=document.createElement('button');b.className='skc';b.style.setProperty('--rc',rr.c);
+  const L2=s.lv?s.lv[cur]:null;const lvLine=s.lv?(cur?`Lv${cur} → Lv${cur+1}：${L2.t}`:`NEW  Lv1：${L2.t}`):(cur?`${cur+1}回目`:'NEW');
+  const rows=[['rar',`${rr.j}・${s.cat}`],['nm',s.name],['lvl',lvLine],['tx',s.text(L2||{})]];
+  if(s.cond)rows.push(['cd',`発動条件：${s.cond}`]);if(L2&&L2.cd)rows.push(['cd',`クールダウン：${L2.cd}秒`]);
+  for(const[c,t]of rows){const d=document.createElement('div');d.className=c;d.textContent=t;b.appendChild(d)}
+  b.addEventListener('click',()=>{if(performance.now()<lvReady)return;applySkill(id,'choice');SFX.weapon('blade',.8);levelUp()});box.appendChild(b)}
+ lvReady=performance.now()+650;$('lvOv').classList.remove('hide');$('lvOv').classList.add('wait');setTimeout(()=>$('lvOv').classList.remove('wait'),650)}
+let bannerT=0;function banner(a,b){$('bnA').textContent=a;$('bnB').textContent=b;$('banner').style.opacity=1;bannerT=2.6}
+/* combo-linked triggers */
+function addCombo(){PL.combo++;PL.comboT=PL.comboWin;PL.maxCombo=Math.max(PL.maxCombo,PL.combo);
+ const sw=has('shockwave');if(sw&&PL.combo%5===0&&(RUN.cd.shockwave||0)<=time)RUN.pendSW=sw}
+const FX=[],RINGMAT=MAT(7,'#ffd27a',{em:3});let flashFx=0;
+function fireShockwave(l){const L=SKILLS.shockwave.lv[l-1];RUN.cd.shockwave=time+L.cd;const px=PL.pos[0],pz=PL.pos[2];let n=0;
+ for(const e of ENEMIES){if(!alive(e)||e.st==='held')continue;const dx=e.pos[0]-px,dz=e.pos[2]-pz,d=Math.hypot(dx,dz);if(d>L.r)continue;const nx=dx/(d||1),nz=dz/(d||1);
+  const dmg=Math.round(L.dmg*PL.atk/10);e.hp-=dmg;PL.dealt+=dmg;n++;releaseToken(e);if(e.wpn)dropWeapon(e,nx,nz,3);floatTxt(dmg,e.pos[0],2.1,e.pos[2],'#ffd27a',22);
+  const k=L.kb*(1-d/L.r*.5);if(e.hp<=0)koEnemy(e,nx,nz);else if(e.st!=='rag'){poseChar(e);startRag(e,nx*k,2.5+l,nz*k,1.2,'down')}}
+ for(const b of BRK){if(!b.alive)continue;closestOn(b,px,pz,_c2);if(Math.hypot(_c2[0]-px,_c2[1]-pz)<L.r*.8)breakObj(b,_c2[0]-px,_c2[1]-pz,1.5)}
+ FX.push({t:0,dur:.55,x:px,z:pz,r:L.r,col:l===3?[1,.35,.2]:[1,.8,.45]});if(l>=2)FX.push({t:-.08,dur:.6,x:px,z:pz,r:L.r*.7,col:[1,.95,.8]});
+ SFX.boom();shake=Math.max(shake,.35+l*.1);hitstop=Math.max(hitstop,.1);flashFx=.8;fovKick=-.1;buzz(60);burst(px,1,pz,16,6);
+ floatTxt(L.t+'!',px,2.6,pz,l===3?'#ff6b3d':'#ffd27a',26)}
+function updateSkills(dt){if(RUN.pendSW){const l=RUN.pendSW;RUN.pendSW=0;fireShockwave(l)}for(let i=FX.length-1;i>=0;i--){FX[i].t+=dt;if(FX[i].t>FX[i].dur)FX.splice(i,1)}}
+function drawFX(){for(const f of FX){if(f.t<0)continue;const u=f.t/f.dur,R=f.r*(.2+.8*easeO(u));RINGMAT.c=f.col;RINGMAT.em=4*(1-u);setMat(curPR,RINGMAT,0);trs(_m,f.x,.08,f.z,0,0,0,R*2,1,R*2);draw('ring',_m)}}
+function renderChips(){const el=$('skc');if(!el)return;el.textContent='';for(const id in RUN.sk){const s=SKILLS[id];if(s.type!=='special')continue;const c=document.createElement('span');c.dataset.id=id;c.style.setProperty('--rc',RAR[s.rar].c);
+ c.innerHTML='<b></b><i></i>';c.firstChild.textContent=`${s.name} Lv${RUN.sk[id]}`;el.appendChild(c)}}
+function chipTick(){const el=$('skc');for(const c of el.children){const id=c.dataset.id,left=(RUN.cd[id]||0)-time,L=SKILLS[id].lv[RUN.sk[id]-1];c.lastChild.style.transform=`scaleX(${left>0?left/L.cd:0})`;
+ const ready=left<=0&&(id!=='shockwave'||PL.combo%5===4);c.classList.toggle('rd',ready)}}
+function saveHistory(kills,clear){try{const H=JSON.parse(localStorage.getItem('p1v100skills')||'{"runs":[],"acq":{}}');
+ H.runs.unshift({d:new Date().toISOString().slice(0,16),mode:RUN.mode,lv:RUN.lv,kills,clear,sk:{...RUN.sk},log:RUN.log});H.runs=H.runs.slice(0,20);
+ for(const id in RUN.sk)H.acq[id]=(H.acq[id]||0)+1;localStorage.setItem('p1v100skills',JSON.stringify(H))}catch(e){}}
+function skillSummary(){const a=[];for(const id in RUN.sk){const s=SKILLS[id];a.push(s.type==='stat'?`${s.name}×${RUN.sk[id]}`:s.lv?`${s.name} Lv${RUN.sk[id]}`:s.name)}return a.join('、')||'なし'}
 
 /* ================= ragdoll (Verlet) ================= */
 // points: 0 hips,1 spine,2 head,3 headTop,4 shL,5 elL,6 hnL,7 shR,8 elR,9 hnR,10 hpL,11 knL,12 ftL,13 hpR,14 knR,15 ftR
@@ -949,20 +1037,20 @@ function tryGrab(){let best=null,bd=1.85;for(const e of ENEMIES){if(!alive(e)||e
  releaseToken(best);if(best.wpn)dropWeapon(best,0,0,1);best.st='held';best.ft=0;best.tele=0;PL.grab=best;PL.grabT=0;PL.knees=0;SFX.block();floatTxt('掴んだ',best.pos[0],2.2,best.pos[2],'#7cc4ff',16);return true}
 function releaseGrab(push){const e=PL.grab;if(!e)return;PL.grab=null;if(e.st==='held'){e.st='hit';e.ft=0;e.stun=.25;if(push){e.vx+=Math.sin(PL.face)*3;e.vz+=Math.cos(PL.face)*3}}}
 function throwGrab(){const e=PL.grab;if(!e)return;PL.grab=null;let dx=inp.wx,dz=inp.wz;if(Math.hypot(dx,dz)<.3){dx=Math.sin(PL.face);dz=Math.cos(PL.face)}const l=Math.hypot(dx,dz);dx/=l;dz/=l;
- e.pos[0]=PL.pos[0]+dx*.5;e.pos[2]=PL.pos[2]+dz*.5;poseChar(e);startRag(e,dx*8,3.6,dz*8,1.4,'down');e.thrown=true;e.thrownHits=[];e.rag.vel=[dx*8,dz*8];
- PL.combo++;PL.comboT=1.6;PL.maxCombo=Math.max(PL.maxCombo,PL.combo);SFX.whoosh(1.2);shake=.2;toast('投げ!',.8)}
+ e.pos[0]=PL.pos[0]+dx*.5;e.pos[2]=PL.pos[2]+dz*.5;poseChar(e);const tv=has('throwplus')?10.4:8;startRag(e,dx*tv,3.6,dz*tv,1.4,'down');e.thrown=true;e.thrownHits=[];e.rag.vel=[dx*tv,dz*tv];
+ addCombo();SFX.whoosh(1.2);shake=.2;toast('投げ!',.8)}
 function thrownUpdate(e){const P=e.rag.P;
  if(e.rag.t<1.2)for(const o of ENEMIES){if(o===e||!alive(o)||o.st==='rag'||o.st==='held'||e.thrownHits.includes(o))continue;const d=Math.hypot(o.pos[0]-P[0],o.pos[2]-P[2]);
-  if(d<.8&&P[1]<1.6){e.thrownHits.push(o);const dmg=Math.round(10*PL.atk/10);o.hp-=dmg;PL.dealt+=dmg;PL.combo++;PL.comboT=1.6;PL.maxCombo=Math.max(PL.maxCombo,PL.combo);releaseToken(o);if(o.wpn)dropWeapon(o,0,0,2);
+  if(d<.8&&P[1]<1.6){e.thrownHits.push(o);const dmg=Math.round(10*PL.atk/10*(has('throwplus')?1.5:1));o.hp-=dmg;PL.dealt+=dmg;addCombo();releaseToken(o);if(o.wpn)dropWeapon(o,0,0,2);
    floatTxt('巻き込み '+dmg,o.pos[0],2.1,o.pos[2],'#ff9f1c',18);SFX.hit(1.1);hitstop=Math.max(hitstop,.07);
    const v=e.rag.vel;if(o.hp<=0)koEnemy(o,v[0]/8,v[1]/8);else{poseChar(o);startRag(o,v[0]*.5,2,v[1]*.5,1,'down')}}}
- if(!e.rag.landed&&e.rag.t>.15&&P[1]<ground(P[0],P[2])+.3){e.rag.landed=true;const dmg=Math.round(14*PL.atk/10);e.hp-=dmg;PL.dealt+=dmg;floatTxt(dmg,e.pos[0],1.2,e.pos[2],'#f2c200',22);
+ if(!e.rag.landed&&e.rag.t>.15&&P[1]<ground(P[0],P[2])+.3){e.rag.landed=true;const dmg=Math.round(14*PL.atk/10*(has('throwplus')?1.5:1));e.hp-=dmg;PL.dealt+=dmg;floatTxt(dmg,e.pos[0],1.2,e.pos[2],'#f2c200',22);
   SFX.ko();shake=Math.max(shake,.3);hitstop=Math.max(hitstop,.08);buzz(30);burst(P[0],.2,P[2],8,3);if(e.hp<=0)koEnemy(e,0,0)}}
 
 const DASH={dur:.6,act:[.55,.6]};
 function reachFor(k){if(k==='grab')return 1.25;if(k==='kick')return 1.65;if(PL.wpn&&k!=='kick')return PL.wpn.def.reach;return k==='heavy'?1.5:1.3}
 function tryDash(k){const wishA=Math.hypot(inp.wx,inp.wz)>.3?Math.atan2(inp.wx,inp.wz):PL.face;const low=k==='kick';
- const t=view==='tp'?nearestTarget(wishA,7.5,1.6,low):nearestTarget(PL.face,7.5,.5,low);if(!t||(k==='grab'&&t.st==='down'))return false;
+ const t=view==='tp'?nearestTarget(wishA,PL.dashR,1.6,low):nearestTarget(PL.face,PL.dashR,.5,low);if(!t||(k==='grab'&&t.st==='down'))return false;
  const d=Math.hypot(t.pos[0]-PL.pos[0],t.pos[2]-PL.pos[2]);if(d<=reachFor(k)+.15)return false;
  PL.act={k:'dash',t:0,tgt:t,next:k,d:DASH};PL.face=Math.atan2(t.pos[0]-PL.pos[0],t.pos[2]-PL.pos[2]);PL.inv=1;SFX.dash();fovKick=-.12;spdFx=1;
  burst(PL.pos[0],.15,PL.pos[2],6,2);return true}
@@ -1000,7 +1088,7 @@ function hurtPlayer(src,dmg){if(PL.ko>0||state!=='play')return;const dx=src.pos[
  if(PL.guard&&facing>.25){const chip=dmg*(src.wpn?.25:.12);PL.hp-=chip;PL.taken+=chip;PL.vx-=dx/dist*2.2;PL.vz-=dz/dist*2.2;
   SFX.block();shake=Math.max(shake,.12);buzz(15);floatTxt('GUARD',PL.pos[0],1.9,PL.pos[2],'#f2c200',18);burst(PL.pos[0]+dx/dist*.35,1.5,PL.pos[2]+dz/dist*.35,6,2.5);
   if(src.kick||((src.rank==='四天王'||src.rank==='総長')&&Math.random()<.35)){PL.act={k:'hit',t:0,dur:.55};toast('ガードブレイク!',1)}hitstop=Math.max(hitstop,.04);checkDead();return}
- releaseGrab(false);dmg*=100/(100+PL.def*3);PL.hp-=dmg;PL.taken+=dmg;PL.lastHurt=time;PL.act={k:'hit',t:0,dur:.38};PL.flash=.1;
+ releaseGrab(false);dmg*=100/(100+PL.def*3)*PL.dmgMul;PL.hp-=dmg;PL.taken+=dmg;PL.lastHurt=time;PL.act={k:'hit',t:0,dur:.38};PL.flash=.1;
  PL.vx-=dx/dist*3.2;PL.vz-=dz/dist*3.2;PL.combo=0;SFX.hurt();shake=.3;hitstop=Math.max(hitstop,.06);fovKick=.06;buzz(40);$('vig').style.opacity=.9;
  floatTxt('-'+Math.round(dmg),PL.pos[0],1.95,PL.pos[2],'#ff4d4d',22);checkDead(dx/dist,dz/dist)}
 function checkDead(nx=0,nz=0){if(PL.hp<=0&&PL.ko<=0){PL.hp=0;PL.ko=1;PL.act=null;releaseGrab(false);if(view==='fp')toggleView();poseChar(PL);startRag(PL,-nx*5,2.5,-nz*5,1.2,'ko');GAME.endT=1.8;toast('KO…',2);for(const e of ENEMIES)releaseToken(e)}}
@@ -1022,7 +1110,7 @@ function updatePlayer(dt){
   if(a.k==='dodge'){const u=Math.min(1,a.t/.38),v=17*Math.pow(1-u,1.5);tvx=PL.dodgeDir[0]*v;tvz=PL.dodgeDir[1]*v;k=60;PL.inv=(a.t>.02&&a.t<.27)?1:0;
    blend(PL.T,POSE.stance,POSE.dodge,Math.sin(Math.min(1,a.t/.42)*Math.PI));if(a.t>=.42){PL.act=null;PL.dodgeCD=.35}}
   else if(a.k==='dash'){const t=a.tgt;if(!alive(t)||t.st==='held'){PL.act=null;PL.inv=0}else{const dx=t.pos[0]-PL.pos[0],dz=t.pos[2]-PL.pos[2],dist=Math.hypot(dx,dz)||.01;PL.face=Math.atan2(dx,dz);
-   if(dist<=reachFor(a.next)-.35||a.t>.55){PL.act=null;PL.inv=0;PL.vx*=.35;PL.vz*=.35;startAct(a.next,true)}else{const sp=Math.min(16,(dist-reachFor(a.next)+.4)/Math.max(dt,.008));tvx=dx/dist*sp;tvz=dz/dist*sp;k=60;PL.inv=1;fovKick=Math.min(fovKick,-.08);spdFx=1}}
+   if(dist<=reachFor(a.next)-.35||a.t>.55){PL.act=null;PL.inv=0;PL.vx*=.35;PL.vz*=.35;startAct(a.next,true)}else{const sp=Math.min(PL.dashSp,(dist-reachFor(a.next)+.4)/Math.max(dt,.008));tvx=dx/dist*sp;tvz=dz/dist*sp;k=60;PL.inv=1;fovKick=Math.min(fovKick,-.08);spdFx=1}}
    blend(PL.T,POSE.stance,POSE.dash,1)}
   else if(a.k==='grab'){tvx=tvz=0;k=40;blend(PL.T,POSE.stance,POSE.clinch,easeO(Math.min(1,a.t/.12)));if(!a.done&&a.t>=.12){a.done=true;tryGrab()}if(a.t>=.35)PL.act=null}
   else if(a.k==='knee'){tvx=tvz=0;k=40;blend(PL.T,POSE.clinch,POSE.knee,a.t<.14?easeO(a.t/.14):1-easeI(Math.min(1,(a.t-.14)/.24)));if(!a.done&&a.t>=.14){a.done=true;kneeHit()}if(a.t>=.38)PL.act=null}
@@ -1045,11 +1133,11 @@ function updatePlayer(dt){
  const sp=Math.hypot(PL.vx,PL.vz);PL.walkAmt=lerp(PL.walkAmt,(!a||a.k==='hit')?Math.min(1,sp/3):0,Math.min(1,dt*10));PL.walkPh+=dt*sp*2.6;
  if(!a&&!PL.grab){addWalk(PL.T,PL);addIdle(PL.T,PL,(1-PL.walkAmt)*(PL.guard?.4:1))}
  approach(PL,a?40:14,dt);
- if(time-PL.lastHurt>6)PL.hp=Math.min(PL.maxHp,PL.hp+.8*PL.rec*dt)}
+ if(time-PL.lastHurt>PL.regenDelay)PL.hp=Math.min(PL.maxHp,PL.hp+.8*PL.rec*dt)}
 function checkHits(d,kind){let any=false;hitBreakables(d);for(const e of ENEMIES){if(!alive(e)||PL.hits.includes(e)||e.st==='held'||e.thrown)continue;if((e.st==='down'||e.st==='rag')&&!d.low)continue;
  const dx=e.pos[0]-PL.pos[0],dz=e.pos[2]-PL.pos[2],dist=Math.hypot(dx,dz)||.01;
  if(dist>d.reach+e.r*.5||Math.abs(angDiff(PL.face,Math.atan2(dx,dz)))>(d.arc||.8))continue;
- PL.hits.push(e);onEnemyHit(e,d,dx/dist,dz/dist);any=true;if(d.wdef&&PL.wpn)PL.wpn.dur--}
+ PL.hits.push(e);onEnemyHit(e,d,dx/dist,dz/dist);any=true;if(d.wdef&&PL.wpn&&!(has('wpnplus')&&Math.random()<.5))PL.wpn.dur--}
  if(PL.wpn&&PL.wpn.dur<=0)breakWeapon(PL);
  return any}
 function onEnemyHit(e,d,nx,nz){const S=e.S;let dmg=d.dmg*PL.atk/10*(1+Math.min(PL.combo,10)*.03);
@@ -1060,7 +1148,7 @@ function onEnemyHit(e,d,nx,nz){const S=e.S;let dmg=d.dmg*PL.atk/10*(1+Math.min(P
  if(e.st==='guard')floatTxt('ガード崩し',e.pos[0],2.2*e.h,e.pos[2],'#f2c200',16);
  dmg=Math.max(1,Math.round(dmg));e.hp-=dmg;PL.dealt+=dmg;e.flash=.07;e.react=Math.min(1.2,e.react+.55+d.kb*.1);e.vx+=nx*d.kb;e.vz+=nz*d.kb;
  releaseToken(e);e.tele=0;
- PL.combo++;PL.comboT=1.6;PL.maxCombo=Math.max(PL.maxCombo,PL.combo);
+ addCombo();
  burst(hx,hy,hz,10,3.5);floatTxt(counter?'COUNTER '+dmg:dmg,e.pos[0]+(Math.random()-.5)*.4,2.0*e.h,e.pos[2],counter?'#ff9f1c':PL.combo>=3?'#f2c200':'#fff',18+Math.min(PL.combo,6)*2);
  hitstop=Math.max(hitstop,d.hs);shake=Math.max(shake,.1+d.kb*.04);fovKick=Math.max(fovKick,.02+d.kb*.006);SFX.hit(d.snd);if(d.wdef)SFX.weapon(d.wdef.snd,1);buzz(d.hs*300|0);
  if(e.hp<=0){koEnemy(e,nx,nz);return}
@@ -1068,13 +1156,14 @@ function onEnemyHit(e,d,nx,nz){const S=e.S;let dmg=d.dmg*PL.atk/10*(1+Math.min(P
  if(d.knock&&e.st!=='down'&&e.st!=='rag'&&(e.rank!=='総長'||e.poiseD>=S.poise)){poseChar(e);startRag(e,nx*(3.5+d.kb*.5),2.6,nz*(3.5+d.kb*.5),1.1,'down');e.poiseD=0;if(e.wpn){dropWeapon(e,nx,nz,3);floatTxt('武器を落とした',e.pos[0],2.3,e.pos[2],'#7cc4ff',15)}}
  else if(e.st==='down'||e.st==='rag'){if(e.st==='down')e.ft=Math.min(e.ft,e.downT-.35)}
  else if(e.poiseD>=S.poise||counter){e.st='hit';e.ft=0;e.stun=.3+d.kb*.03;e.poiseD=0}}
-function kneeHit(){const e=PL.grab;if(!e)return;const dmg=Math.round(8*PL.atk/10*(1+Math.min(PL.combo,10)*.03));e.hp-=dmg;PL.dealt+=dmg;PL.combo++;PL.comboT=1.6;PL.maxCombo=Math.max(PL.maxCombo,PL.combo);PL.knees++;
+function kneeHit(){const e=PL.grab;if(!e)return;const dmg=Math.round(8*PL.atk/10*(1+Math.min(PL.combo,10)*.03));e.hp-=dmg;PL.dealt+=dmg;addCombo();PL.knees++;
  e.flash=.07;e.react=Math.min(1.2,e.react+.6);floatTxt(dmg,e.pos[0],1.9,e.pos[2],'#fff',20);burst(e.pos[0]-Math.sin(PL.face)*.2,1.1,e.pos[2]-Math.cos(PL.face)*.2,8,3);SFX.hit(.9);hitstop=Math.max(hitstop,.06);shake=Math.max(shake,.15);buzz(20);
  if(e.hp<=0){PL.grab=null;koEnemy(e,Math.sin(PL.face),Math.cos(PL.face))}}
 function koEnemy(e,nx,nz){if(e.koed)return;e.koed=true;if(e.wpn)dropWeapon(e,nx,nz,3.5);e.tele=0;releaseToken(e);if(PL.grab===e)PL.grab=null;
  if(e.rag)e.ragNext='ko';else{poseChar(e);startRag(e,nx*6,3,nz*6,1.3,'ko')}GAME.kills++;
  floatTxt('KO',e.pos[0],2.3*e.h,e.pos[2],'#ff4d4d',28);hitstop=Math.max(hitstop,.12);shake=Math.max(shake,.35);SFX.ko();
  if(e.rank==='四天王'||e.rank==='総長'){toast(`${e.rank} ${e.name} 撃破!`,2.4);hitstop=.28;SFX.boom()}
+ gainXP(XPR[e.rank]??10);
  if(GAME.kills>=GAME.total)GAME.endT=1.5}
 
 /* ================= enemy AI ================= */
@@ -1143,7 +1232,7 @@ function updEnemy(e,dt){const S=e.S;e.ft+=dt;e.cd-=dt;e.think-=dt;e.tokT+=dt;if(
 /* ================= game flow ================= */
 function startGame(){for(const e of ENEMIES)releaseToken(e);ENEMIES.length=0;DIR.tokens=0;DIR.last=-9;DIR.lastStrike=-9;
  Object.assign(GAME,{t:0,kills:0,spawned:0,roster:makeRoster(),cap:7,spawnCD:.5,endT:-1,result:null});resetPlayer();
- resetWeapons();resetBreakables();cam.yaw=0;cam.pitch=.3;cam.tx=PL.pos[0];cam.tz=PL.pos[2];state='play';last=performance.now();
+ resetWeapons();resetBreakables();resetRun();cam.yaw=0;cam.pitch=.3;cam.tx=PL.pos[0];cam.tz=PL.pos[2];state='play';last=performance.now();
  for(const id of['start','resOv','pauseOv'])$(id).classList.add('hide');toast('HELL ― 1 VS 100 開始',1.8)}
 function updateGame(dt){GAME.t+=dt;
  if(GAME.endT>0){GAME.endT-=dt;if(GAME.endT<=0)endGame(PL.ko>0?'over':'clear');return}
@@ -1155,14 +1244,14 @@ function endGame(kind){if(state==='result')return;state='result';for(const e of 
  const k=GAME.kills,surv=Math.min(GAME.t,GAME.tLimit),clear=kind==='clear';
  const score=Math.max(0,Math.round(k*100+PL.maxCombo*30+(clear?(GAME.tLimit-surv)*50:0)-PL.taken*2));
  const rank=clear?(PL.taken<150?'SS':'S'):k>=70?'A':k>=45?'B':k>=25?'C':'D';const exp=k*12+PL.maxCombo*5+(clear?500:0);
- const lv0=lvOf(REC.exp);REC.exp+=exp;REC.total+=k;REC.plays++;if(clear)REC.clears++;const nb=k>REC.best||score>REC.bestScore;REC.best=Math.max(REC.best,k);if(score>REC.bestScore){REC.bestScore=score;REC.bestRank=rank}saveRec();
+ saveHistory(k,clear);const lv0=lvOf(REC.exp);REC.exp+=exp;REC.total+=k;REC.plays++;if(clear)REC.clears++;const nb=k>REC.best||score>REC.bestScore;REC.best=Math.max(REC.best,k);if(score>REC.bestScore){REC.bestScore=score;REC.bestRank=rank}saveRec();
  const lv1=lvOf(REC.exp);
  $('resTitle').textContent=clear?'全員撃破':kind==='time'?'TIME UP':'GAME OVER';$('resRank').textContent=rank;
- const rows=[['撃破数',`${k} / ${GAME.total}`],['生存時間',`${Math.floor(surv/60)}:${String(Math.floor(surv%60)).padStart(2,'0')}`],['最大コンボ',PL.maxCombo],['破壊した物',GAME.broken||0],['与ダメージ',Math.round(PL.dealt)],['被ダメージ',Math.round(PL.taken)],
-  ['スコア',score+(nb?'（自己ベスト）':'')],['獲得経験値',`+${exp}`],['レベル',lv1>lv0?`${lv0} → ${lv1}（能力上昇）`:lv1],['累計撃破 / プレイ回数',`${REC.total} / ${REC.plays}`],['最高記録',`${REC.best}人・${REC.bestScore}点（${REC.bestRank}）`]];
+ const rows=[['撃破数',`${k} / ${GAME.total}`],['生存時間',`${Math.floor(surv/60)}:${String(Math.floor(surv%60)).padStart(2,'0')}`],['到達レベル',`Lv ${RUN.lv}`],['獲得スキル',skillSummary()],['最大コンボ',PL.maxCombo],['破壊した物',GAME.broken||0],['与ダメージ',Math.round(PL.dealt)],['被ダメージ',Math.round(PL.taken)],
+  ['スコア',score+(nb?'（自己ベスト）':'')],['獲得経験値',`+${exp}`],['総合Lv',lv1>lv0?`${lv0} → ${lv1}（基礎能力上昇）`:lv1],['累計撃破 / プレイ回数',`${REC.total} / ${REC.plays}`],['最高記録',`${REC.best}人・${REC.bestScore}点（${REC.bestRank}）`]];
  const tb=$('resTbl');tb.textContent='';for(const[a,b]of rows){const tr=tb.insertRow();tr.insertCell().textContent=a;tr.insertCell().textContent=b}
  $('resOv').classList.remove('hide');recLine()}
-function recLine(){$('recLine').textContent=`Lv ${lvOf(REC.exp)} ・ 最高 ${REC.best}人撃破 ・ 累計 ${REC.total}人 ・ ${REC.plays}回プレイ`}
+function recLine(){$('recLine').textContent=`総合Lv ${lvOf(REC.exp)} ・ 最高 ${REC.best}人撃破 ・ 累計 ${REC.total}人 ・ ${REC.plays}回プレイ`}
 
 /* ================= camera ================= */
 const VP=m4(),PROJ=m4(),VIEW=m4(),VPR=m4(),MIR=m4(),SVP=m4(),SV=m4(),SP=m4();MIR[5]=-1;
@@ -1259,7 +1348,7 @@ function render(dt){
 const DBG={beams:1,bloom:1,rain:1,refl:1};
 function drawBeams(){if(!DBG.beams)return;gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.ONE,gl.ONE,gl.ZERO,gl.ONE);gl.depthMask(false);setMat(curPR,BEAMMAT,0);gl.uniform1f(curU('uDS'),1);
  for(const b of BEAMS){if(!inFrustum(b[0],3,b[2],4))continue;trs(_m,b[0],b[1],b[2],0,0,0,2.6,b[1]-.05,2.6);draw('beam',_m)}
- drawGlass();
+ drawGlass();drawFX();
  gl.depthMask(true);gl.disable(gl.BLEND)}
 
 /* ================= HUD ================= */
@@ -1268,7 +1357,9 @@ function project(x,y,z,o){const cw=VP[3]*x+VP[7]*y+VP[11]*z+VP[15];if(cw<=.05)re
 const _s=[0,0],_near=[];
 function hud(dt){PL.hpLag=Math.max(PL.hp,PL.hpLag-dt*25);
  hpF.style.transform=`scaleX(${PL.hp/PL.maxHp})`;hpL.style.transform=`scaleX(${PL.hpLag/PL.maxHp})`;
- const t=`HP ${Math.ceil(PL.hp)} / ${PL.maxHp}　Lv ${PL.lv}`;if(t!==lastHud){hpT.textContent=t;lastHud=t}
+ const t=`HP ${Math.ceil(PL.hp)} / ${PL.maxHp}　Lv ${RUN.lv}`;if(t!==lastHud){hpT.textContent=t;lastHud=t}
+ $('xpF').style.transform=`scaleX(${RUN.xp/needXP(RUN.lv)})`;chipTick();if(bannerT>0&&(bannerT-=dt)<=0)$('banner').style.opacity=0;
+ if(flashFx>0){flashFx=Math.max(0,flashFx-dt*2.5);$('lvfl').style.opacity=flashFx.toFixed(2)}
  const rem=Math.max(0,GAME.tLimit-GAME.t),tm=`${Math.floor(rem/60)}:${String(Math.floor(rem%60)).padStart(2,'0')}`;if(tm!==lastTm){tmEl.textContent=tm;tmEl.classList.toggle('low',rem<30);lastTm=tm}
  const kc=`撃破 ${GAME.kills} / ${GAME.total}　残り ${GAME.total-GAME.kills}`;if(kc!==lastKc){kcEl.textContent=kc;lastKc=kc}
  comboEl.style.opacity=PL.combo>=2?1:0;if(cN.textContent!=String(PL.combo))cN.textContent=PL.combo;
@@ -1304,7 +1395,7 @@ let last=performance.now(),raf=0;
 function frame(now){raf=requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;frameN++;
  try{perf(dt);const wt=SET.weather==='rain'?1:0;rainAmt+=(wt-rainAmt)*Math.min(1,dt*1.6);wet+=((wt?1:.2)-wet)*Math.min(1,dt*.35);SFX.rain(rainAmt);
  if(state==='play'){let g=dt;if(hitstop>0){hitstop-=dt;g=0}time+=g;
-  if(g>0){updateGame(g);if(state==='play'){updatePlayer(g);updateEnemies(g);updateWeapons(g);weaponSpawner(g);updateBreakables(g)}
+  if(g>0){updateGame(g);if(state==='play'){updatePlayer(g);updateEnemies(g);updateWeapons(g);weaponSpawner(g);updateBreakables(g);updateSkills(g)}
    for(const p of PART){if(p.life<=0)continue;p.life-=g;p.vy-=9*g;p.x+=p.vx*g;p.y=Math.max(.02,p.y+p.vy*g);p.z+=p.vz*g}for(const c of CHARS)if(c.flash>0)c.flash-=g}
   updateCam(dt);hud(dt)}
  else{time+=dt*.3;if(state==='title')cam.yaw+=dt*.05;updateCam(dt)}
@@ -1339,7 +1430,7 @@ function segs(){for(const[id,key]of[['sWeather','weather'],['sQual','qual'],['sD
 for(const[id,key]of[['sWeather','weather'],['sQual','qual'],['sDof','dof']])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let v=b.dataset.v;if(key==='dof')v=+v;SET[key]=v;saveSet();segs();
  if(key==='qual')setQuality(v==='auto'?'high':v)});
 function pauseGame(){if(state!=='play')return;state='pause';inp.guard=false;inp.mx=inp.my=0;stickId=camId=null;segs();
- const rows=[['HP',`${Math.ceil(PL.hp)} / ${PL.maxHp}`],['レベル',PL.lv],['攻撃力',PL.atk.toFixed(1)],['防御力',`${PL.def.toFixed(1)}（被ダメ ${Math.round(100/(100+PL.def*3)*100)}%）`],
+ const rows=[['HP',`${Math.ceil(PL.hp)} / ${PL.maxHp}`],['レベル',`Lv ${RUN.lv}（総合Lv ${PL.lv}）`],['スキル',skillSummary()],['攻撃力',PL.atk.toFixed(1)],['防御力',`${PL.def.toFixed(1)}（被ダメ ${Math.round(100/(100+PL.def*3)*100)}%）`],
   ['速度',`${PL.spd.toFixed(1)} m/s`],['回復力',`HP ${(.8*PL.rec).toFixed(1)}/秒`],['武器',PL.wpn?`${PL.wpn.def.name}（耐久 ${PL.wpn.dur}/${PL.wpn.def.dur}）`:'素手'],['撃破',`${GAME.kills} / ${GAME.total}`],['最大コンボ',PL.maxCombo],
   ['FPS / 解像度',`${fps.toFixed(0)} / ${resScale.toFixed(2)}x`],['描画',`WebGL2 ${HALF?'HDR':'LDR'}${RT&&RT.ms?' MSAA×'+RT.ms:''}`]];
  const tb=$('stats');tb.textContent='';for(const[a,b]of rows){const tr=tb.insertRow();tr.insertCell().textContent=a;tr.insertCell().textContent=b}$('pauseOv').classList.remove('hide')}
@@ -1355,7 +1446,7 @@ cv.addEventListener('webglcontextrestored',()=>{try{RT=null;initGL();$('lostOv')
 
 /* ================= boot ================= */
 try{buildTextures();buildStage();initGL();resetWeapons();resize();PL.pos[1]=ground(PL.pos[0],PL.pos[2]);cam.tx=PL.pos[0];cam.tz=PL.pos[2];recLine();raf=requestAnimationFrame(frame)}catch(e){console.error(e);showErr(e)}
-window.G={PL,ENEMIES,GAME,WEAPONS,BRK,OBST,playerPick,DIR,cam,inp,SET,REC,get view(){return view},get state(){return state},get fps(){return fps},get res(){return resScale},get q(){return qLevel},get ms(){return RT&&RT.ms},get half(){return HALF},
+window.G={RUN,SKILLS,gainXP,applySkill,PL,ENEMIES,GAME,WEAPONS,BRK,OBST,playerPick,DIR,cam,inp,SET,REC,get view(){return view},get state(){return state},get fps(){return fps},get res(){return resScale},get q(){return qLevel},get ms(){return RT&&RT.ms},get half(){return HALF},
  toggleView,setQuality,startGame,endGame,DBG,lock(l){SET.qual=l;setQuality(l)},statics:()=>STATIC.length};
 }
 </script>
