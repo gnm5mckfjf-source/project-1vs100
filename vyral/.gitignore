@@ -1,0 +1,16 @@
+node_modules/
+output/rendered-videos/*
+!output/rendered-videos/.gitkeep
+# 第三者の素材を誤って公開リポジトリに入れないため、自分で入れた素材は追跡しない
+assets/videos/*
+!assets/videos/test/
+!assets/videos/.gitkeep
+assets/audio/*
+!assets/audio/test/
+!assets/audio/.gitkeep
+assets/images/*
+!assets/images/.gitkeep
+assets/music/*
+!assets/music/vyral-beat.m4a
+assets/sound-effects/*
+!assets/sound-effects/vyral-*.wav

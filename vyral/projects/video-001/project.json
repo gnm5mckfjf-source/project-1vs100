@@ -1,0 +1,380 @@
+{
+  "memo": "映像とナレーションは仮素材。見出しと字幕も仮の文なので、使う場面が決まったら書き換える",
+  "title": "IShowSpeed FUNNIEST MOMENTS TOP 5",
+  "header": {
+    "text": "FUNNIEST SPEED MOMENTS",
+    "highlight": [
+      "FUNNIEST"
+    ]
+  },
+  "brand": {
+    "text": "VYRAL"
+  },
+  "bgm": {
+    "src": "music/vyral-beat.m4a",
+    "volume": 0.6,
+    "fadeIn": 0.3,
+    "fadeOut": 1.5,
+    "duck": 0.4
+  },
+  "sounds": {
+    "transition": {
+      "src": "sound-effects/vyral-whoosh.wav",
+      "volume": 0.5
+    },
+    "rank": {
+      "src": "sound-effects/vyral-impact.wav",
+      "volume": 0.7
+    },
+    "champion": {
+      "src": "sound-effects/vyral-champion.wav",
+      "volume": 0.8
+    }
+  },
+  "sections": [
+    {
+      "type": "opening",
+      "duration": 3,
+      "clips": [
+        {
+          "src": "videos/test/clip-1.mp4",
+          "trimStart": 2,
+          "motion": "zoom-in"
+        }
+      ],
+      "lines": [
+        {
+          "text": "TOP 5",
+          "color": "rank",
+          "size": 400
+        },
+        {
+          "text": "FUNNIEST",
+          "size": 230
+        },
+        {
+          "text": "SPEED MOMENTS",
+          "size": 180
+        }
+      ],
+      "narration": {
+        "src": "audio/test/opening.m4a",
+        "at": 0.2
+      },
+      "soundEffects": [
+        {
+          "src": "sound-effects/vyral-champion.wav",
+          "at": 0,
+          "volume": 0.7
+        }
+      ],
+      "subtitles": [
+        {
+          "ja": "スピードの爆笑シーン TOP5",
+          "highlight": [
+            "TOP5"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "rank",
+      "rank": 5,
+      "duration": 6,
+      "title": {
+        "en": "PURE CHAOS",
+        "ja": "いきなりカオス"
+      },
+      "animation": "slide",
+      "transition": {
+        "type": "slide-left",
+        "duration": 0.3
+      },
+      "clips": [
+        {
+          "src": "videos/test/clip-5.mp4",
+          "trimStart": 0,
+          "motion": "zoom-in"
+        }
+      ],
+      "narration": {
+        "src": "audio/test/rank-5.m4a",
+        "at": 0.2,
+        "volume": 1
+      },
+      "subtitles": [
+        {
+          "ja": "第5位",
+          "en": "Number five.",
+          "highlight": [
+            "第5位"
+          ]
+        },
+        {
+          "ja": "いきなりカオスな展開",
+          "en": "We start with pure chaos.",
+          "highlight": [
+            "カオス",
+            "chaos"
+          ]
+        },
+        {
+          "ja": "この顔に注目",
+          "en": "Watch his face right here.",
+          "highlight": [
+            "顔",
+            "face"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "rank",
+      "rank": 4,
+      "duration": 6,
+      "title": {
+        "en": "NOBODY SAW IT COMING",
+        "ja": "誰も予想できなかった"
+      },
+      "animation": "pop",
+      "transition": {
+        "type": "slide-up",
+        "duration": 0.3
+      },
+      "clips": [
+        {
+          "src": "videos/test/clip-4.mp4",
+          "duration": 3,
+          "motion": "pan-left",
+          "volume": 0.3
+        },
+        {
+          "src": "videos/test/clip-4.mp4",
+          "at": 3,
+          "trimStart": 6,
+          "scale": 1.3,
+          "x": 40,
+          "y": -20,
+          "motion": "zoom-in",
+          "motionAmount": 0.2
+        }
+      ],
+      "narration": {
+        "src": "audio/test/rank-4.m4a",
+        "at": 0.2,
+        "volume": 1
+      },
+      "subtitles": [
+        {
+          "ja": "第4位",
+          "en": "Number four.",
+          "highlight": [
+            "第4位"
+          ]
+        },
+        {
+          "ja": "その場の誰も予想していなかった",
+          "en": "Nobody in the room saw this one coming.",
+          "highlight": [
+            "誰も",
+            "Nobody"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "rank",
+      "rank": 3,
+      "duration": 7,
+      "title": {
+        "en": "THEN IT ALL WENT WRONG",
+        "ja": "ここから全部おかしくなる"
+      },
+      "animation": "flip",
+      "transition": {
+        "type": "zoom",
+        "duration": 0.3
+      },
+      "clips": [
+        {
+          "src": "videos/test/clip-3.mp4",
+          "motion": "zoom-out"
+        }
+      ],
+      "narration": {
+        "src": "audio/test/rank-3.m4a",
+        "at": 0.2,
+        "volume": 1
+      },
+      "subtitles": [
+        {
+          "ja": "第3位",
+          "en": "Number three.",
+          "highlight": [
+            "第3位"
+          ]
+        },
+        {
+          "ja": "最初は普通に見える",
+          "en": "It looks normal at first.",
+          "highlight": [
+            "普通",
+            "normal"
+          ]
+        },
+        {
+          "ja": "でも、ここから全部おかしくなる",
+          "en": "Then everything goes wrong.",
+          "highlight": [
+            "全部",
+            "everything"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "rank",
+      "rank": 2,
+      "duration": 8,
+      "title": {
+        "en": "WAIT FOR THE END",
+        "ja": "最後まで見てほしい"
+      },
+      "animation": "slam",
+      "transition": {
+        "type": "fade",
+        "duration": 0.3
+      },
+      "clips": [
+        {
+          "src": "videos/test/clip-2.mp4",
+          "motion": "zoom-in"
+        }
+      ],
+      "narration": {
+        "src": "audio/test/rank-2.m4a",
+        "at": 0.2,
+        "volume": 1
+      },
+      "subtitles": [
+        {
+          "ja": "第2位",
+          "en": "Number two.",
+          "highlight": [
+            "第2位"
+          ]
+        },
+        {
+          "ja": "ネットを騒がせたリアクション",
+          "en": "This reaction broke the internet.",
+          "highlight": [
+            "リアクション",
+            "reaction"
+          ]
+        },
+        {
+          "ja": "最後の最後まで見逃すな",
+          "en": "Wait for the very end.",
+          "highlight": [
+            "最後の最後",
+            "very end"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "rank",
+      "rank": 1,
+      "duration": 8,
+      "title": {
+        "en": "THE FUNNIEST OF ALL",
+        "ja": "文句なしの1位"
+      },
+      "animation": "champion",
+      "transition": {
+        "type": "flash",
+        "duration": 0.4
+      },
+      "clips": [
+        {
+          "src": "videos/test/clip-1.mp4",
+          "duration": 5,
+          "motion": "zoom-in"
+        },
+        {
+          "src": "videos/test/clip-1.mp4",
+          "at": 5,
+          "trimStart": 3,
+          "speed": 0.5,
+          "scale": 1.25,
+          "motion": "zoom-out",
+          "fadeIn": 0.2
+        }
+      ],
+      "narration": {
+        "src": "audio/test/rank-1.m4a",
+        "at": 0.2,
+        "volume": 1
+      },
+      "subtitles": [
+        {
+          "ja": "そして、第1位",
+          "en": "And number one.",
+          "highlight": [
+            "第1位",
+            "number one"
+          ]
+        },
+        {
+          "ja": "史上最高に面白い瞬間",
+          "en": "The funniest moment of all time.",
+          "highlight": [
+            "史上最高",
+            "funniest"
+          ]
+        },
+        {
+          "ja": "これは2回見るべき",
+          "en": "You have to see this twice.",
+          "highlight": [
+            "2回",
+            "twice"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ending",
+      "duration": 2,
+      "transition": {
+        "type": "fade",
+        "duration": 0.2
+      },
+      "lines": [
+        {
+          "text": "WHICH ONE WAS",
+          "size": 170
+        },
+        {
+          "text": "THE FUNNIEST?",
+          "size": 190,
+          "color": "rank"
+        }
+      ],
+      "narration": {
+        "src": "audio/test/ending.m4a",
+        "at": 0.1
+      },
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 2,
+          "ja": "一番笑ったのは何位？コメントで教えて",
+          "highlight": [
+            "コメント"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "vyral",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "studio": "remotion studio",
+    "check": "tsx scripts/check.ts",
+    "draft": "tsx scripts/render.ts --draft",
+    "render": "tsx scripts/render.ts",
+    "new": "tsx scripts/new.ts",
+    "license": "tsx scripts/license.ts",
+    "test-assets": "tsx scripts/make-test-assets.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --noEmit && tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/layout-utils": "4.0.551",
+    "@remotion/media-utils": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "@remotion/studio": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}

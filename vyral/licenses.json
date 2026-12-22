@@ -1,0 +1,192 @@
+{
+  "audio/test/ending.m4a": {
+    "status": "test",
+    "sourceUrl": "scripts/make-test-assets.ts",
+    "rightsHolder": "VYRAL",
+    "license": "動作確認用",
+    "evidence": "scripts/make-test-assets.ts",
+    "checkedAt": "2026-12-22",
+    "sha256": "4df4b4136191b1a19341b39ff1faf618b2d4ff9f034807cc674a24a463047026",
+    "note": "本番では差し替える"
+  },
+  "audio/test/opening.m4a": {
+    "status": "test",
+    "sourceUrl": "scripts/make-test-assets.ts",
+    "rightsHolder": "VYRAL",
+    "license": "動作確認用",
+    "evidence": "scripts/make-test-assets.ts",
+    "checkedAt": "2026-12-22",
+    "sha256": "185b3d40ea0c7ce5588c4c120c47040233a5a3d8113ebaa0bb896d067210a130",
+    "note": "本番では差し替える"
+  },
+  "audio/test/rank-1.m4a": {
+    "status": "test",
+    "sourceUrl": "scripts/make-test-assets.ts",
+    "rightsHolder": "VYRAL",
+    "license": "動作確認用",
+    "evidence": "scripts/make-test-assets.ts",
+    "checkedAt": "2026-12-22",
+    "sha256": "006740b1ed1a280a7d55ec23855ab406710a8ff6d42bcce7a3db49e67f258b3a",
+    "note": "本番では差し替える"
+  },
+  "audio/test/rank-2.m4a": {
+    "status": "test",
+    "sourceUrl": "scripts/make-test-assets.ts",
+    "rightsHolder": "VYRAL",
+    "license": "動作確認用",
+    "evidence": "scripts/make-test-assets.ts",
+    "checkedAt": "2026-12-22",
+    "sha256": "4c486ec73970d7fa7ad8c8442e153528d5af104b1e57e7d6dc1e7607d5ce1743",
+    "note": "本番では差し替える"
+  },
+  "audio/test/rank-3.m4a": {
+    "status": "test",
+    "sourceUrl": "scripts/make-test-assets.ts",
+    "rightsHolder": "VYRAL",
+    "license": "動作確認用",
+    "evidence": "scripts/make-test-assets.ts",
+    "checkedAt": "2026-12-22",
+    "sha256": "034c45123c936e7e6ae427c3669401ad174908fc0b71b3f5104e737cf72be86f",
+    "note": "本番では差し替える"
+  },
+  "audio/test/rank-4.m4a": {
+    "status": "test",
+    "sourceUrl": "scripts/make-test-assets.ts",
+    "rightsHolder": "VYRAL",
+    "license": "動作確認用",
+    "evidence": "scripts/make-test-assets.ts",
+    "checkedAt": "2026-12-22",
+    "sha256": "852860eb9dcd501fb614afcb288c3790e103af086d6ca5cc5d94cd6623823cd6",
+    "note": "本番では差し替える"
+  },
+  "audio/test/rank-5.m4a": {
+    "status": "test",
+    "sourceUrl": "scripts/make-test-assets.ts",
+    "rightsHolder": "VYRAL",
+    "license": "動作確認用",
+    "evidence": "scripts/make-test-assets.ts",
+    "checkedAt": "2026-12-22",
+    "sha256": "5a66d3d97c27fc646ea7ca8cf5de2dd3842275dba78bb28ea93ca51b72e54299",
+    "note": "本番では差し替える"
+  },
+  "fonts/anton-latin-400-normal.woff2": {
+    "status": "confirmed",
+    "sourceUrl": "https://fonts.google.com/specimen/Anton",
+    "rightsHolder": "The Anton Project Authors",
+    "license": "SIL Open Font License 1.1",
+    "evidence": "assets/fonts/Anton-LICENSE.txt",
+    "checkedAt": "2026-12-22",
+    "sha256": "d0fa07ff63dd60cbc0e2f58e29c802dca2a5ae0276c999f59c6111ab7bbaec3b",
+    "note": ""
+  },
+  "fonts/noto-sans-jp-japanese-900-normal.woff2": {
+    "status": "confirmed",
+    "sourceUrl": "https://fonts.google.com/noto/specimen/Noto+Sans+JP",
+    "rightsHolder": "Google / Adobe",
+    "license": "SIL Open Font License 1.1",
+    "evidence": "assets/fonts/NotoSansJP-LICENSE.txt",
+    "checkedAt": "2026-12-22",
+    "sha256": "fc99d9425fc66dfee9e447c61ae898076c7994f085edba5f59af84725d04805f",
+    "note": ""
+  },
+  "fonts/noto-sans-jp-latin-900-normal.woff2": {
+    "status": "confirmed",
+    "sourceUrl": "https://fonts.google.com/noto/specimen/Noto+Sans+JP",
+    "rightsHolder": "Google / Adobe",
+    "license": "SIL Open Font License 1.1",
+    "evidence": "assets/fonts/NotoSansJP-LICENSE.txt",
+    "checkedAt": "2026-12-22",
+    "sha256": "c50c36141bdc4cbdba591ca0feb4b2a9c3b937653cc2cc62fa66916932112836",
+    "note": ""
+  },
+  "music/vyral-beat.m4a": {
+    "status": "confirmed",
+    "sourceUrl": "scripts/make-test-assets.ts",
+    "rightsHolder": "VYRAL",
+    "license": "自作（計算で合成した音）",
+    "evidence": "scripts/make-test-assets.ts",
+    "checkedAt": "2026-12-22",
+    "sha256": "67c96c2110251a4505e6fe32f8a37e211c0cf09a79ef7b13e2be46808e068591",
+    "note": ""
+  },
+  "sound-effects/vyral-champion.wav": {
+    "status": "confirmed",
+    "sourceUrl": "scripts/make-test-assets.ts",
+    "rightsHolder": "VYRAL",
+    "license": "自作（計算で合成した音）",
+    "evidence": "scripts/make-test-assets.ts",
+    "checkedAt": "2026-12-22",
+    "sha256": "f5e7f0ff79e82052f315c37d2ef227bc4b129923b7a6625c2590f6f72155e3f4",
+    "note": ""
+  },
+  "sound-effects/vyral-impact.wav": {
+    "status": "confirmed",
+    "sourceUrl": "scripts/make-test-assets.ts",
+    "rightsHolder": "VYRAL",
+    "license": "自作（計算で合成した音）",
+    "evidence": "scripts/make-test-assets.ts",
+    "checkedAt": "2026-12-22",
+    "sha256": "b476c738da74de77342f29e2a5940ef050bb5137d6ee34580f9a5141cafd7b8c",
+    "note": ""
+  },
+  "sound-effects/vyral-whoosh.wav": {
+    "status": "confirmed",
+    "sourceUrl": "scripts/make-test-assets.ts",
+    "rightsHolder": "VYRAL",
+    "license": "自作（計算で合成した音）",
+    "evidence": "scripts/make-test-assets.ts",
+    "checkedAt": "2026-12-22",
+    "sha256": "7349278b0ff63f40979510870dc8bfb054c483ecc3f3d10e383af5bd36b692ce",
+    "note": ""
+  },
+  "videos/test/clip-1.mp4": {
+    "status": "test",
+    "sourceUrl": "scripts/make-test-assets.ts",
+    "rightsHolder": "VYRAL",
+    "license": "動作確認用",
+    "evidence": "scripts/make-test-assets.ts",
+    "checkedAt": "2026-12-22",
+    "sha256": "7de2520d5b2b0e74267e3b72ea98a1d5a71d4b08805aa7708fd7afe97780a7f7",
+    "note": "本番では差し替える"
+  },
+  "videos/test/clip-2.mp4": {
+    "status": "test",
+    "sourceUrl": "scripts/make-test-assets.ts",
+    "rightsHolder": "VYRAL",
+    "license": "動作確認用",
+    "evidence": "scripts/make-test-assets.ts",
+    "checkedAt": "2026-12-22",
+    "sha256": "02f74f2ce425870b5c67dbd107c8bb3c4b6d6a5b4f82680da6b2aacd0578cf09",
+    "note": "本番では差し替える"
+  },
+  "videos/test/clip-3.mp4": {
+    "status": "test",
+    "sourceUrl": "scripts/make-test-assets.ts",
+    "rightsHolder": "VYRAL",
+    "license": "動作確認用",
+    "evidence": "scripts/make-test-assets.ts",
+    "checkedAt": "2026-12-22",
+    "sha256": "6039f727a94e02b56217e48569c2395b2e286c53ba64f8561877582e78e53dc3",
+    "note": "本番では差し替える"
+  },
+  "videos/test/clip-4.mp4": {
+    "status": "test",
+    "sourceUrl": "scripts/make-test-assets.ts",
+    "rightsHolder": "VYRAL",
+    "license": "動作確認用",
+    "evidence": "scripts/make-test-assets.ts",
+    "checkedAt": "2026-12-22",
+    "sha256": "d02a79536c3049e1cdc9817e79ea7cb96e8b6b0aa7fb3f32d0217b41695b4057",
+    "note": "本番では差し替える"
+  },
+  "videos/test/clip-5.mp4": {
+    "status": "test",
+    "sourceUrl": "scripts/make-test-assets.ts",
+    "rightsHolder": "VYRAL",
+    "license": "動作確認用",
+    "evidence": "scripts/make-test-assets.ts",
+    "checkedAt": "2026-12-22",
+    "sha256": "f3a0e061e2caaf680e28d657885870fa50b8e364522ea2d1ff9bb52db9707f25",
+    "note": "本番では差し替える"
+  }
+}

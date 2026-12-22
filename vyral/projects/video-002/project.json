@@ -1,0 +1,170 @@
+{
+  "memo": "設定ファイルだけで別の動画になる見本。3位から始まり、長さはナレーションに自動で合う",
+  "title": "見本：TOP3・長さ自動",
+  "header": {
+    "text": "UNREAL SPORTS MOMENTS",
+    "highlight": [
+      "SPORTS"
+    ]
+  },
+  "style": {
+    "rank": "#FFFFFF",
+    "accent": "#FFD400",
+    "videoTop": 330,
+    "videoHeight": 1000
+  },
+  "subtitleStyle": {
+    "show": "ja",
+    "jaSize": 76,
+    "highlightColor": "#FF2D2D"
+  },
+  "bgm": {
+    "src": "music/vyral-beat.m4a",
+    "volume": 0.3
+  },
+  "sounds": {
+    "transition": {
+      "src": "sound-effects/vyral-whoosh.wav",
+      "volume": 0.5
+    },
+    "rank": {
+      "src": "sound-effects/vyral-impact.wav",
+      "volume": 0.7
+    },
+    "champion": {
+      "src": "sound-effects/vyral-champion.wav",
+      "volume": 0.8
+    }
+  },
+  "sections": [
+    {
+      "type": "opening",
+      "duration": 2.5,
+      "lines": [
+        {
+          "text": "TOP 3",
+          "color": "accent",
+          "size": 420
+        },
+        {
+          "text": "SPORTS MOMENTS",
+          "size": 190
+        }
+      ]
+    },
+    {
+      "type": "rank",
+      "rank": 3,
+      "duration": "auto",
+      "title": {
+        "en": "MOMENT 3"
+      },
+      "animation": "slide",
+      "transition": {
+        "type": "slide-right",
+        "duration": 0.3
+      },
+      "clips": [
+        {
+          "src": "videos/test/clip-3.mp4",
+          "motion": "zoom-in"
+        }
+      ],
+      "narration": {
+        "src": "audio/test/rank-3.m4a",
+        "at": 0.2,
+        "volume": 1
+      },
+      "subtitles": [
+        {
+          "ja": "第3位の字幕",
+          "en": "Subtitle 3",
+          "highlight": [
+            "第3位"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "rank",
+      "rank": 2,
+      "duration": "auto",
+      "title": {
+        "en": "MOMENT 2"
+      },
+      "animation": "flip",
+      "transition": {
+        "type": "slide-down",
+        "duration": 0.3
+      },
+      "clips": [
+        {
+          "src": "videos/test/clip-2.mp4",
+          "motion": "pan-right"
+        }
+      ],
+      "narration": {
+        "src": "audio/test/rank-2.m4a",
+        "at": 0.2,
+        "volume": 1
+      },
+      "subtitles": [
+        {
+          "ja": "第2位の字幕",
+          "en": "Subtitle 2",
+          "highlight": [
+            "第2位"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "rank",
+      "rank": 1,
+      "duration": "auto",
+      "title": {
+        "en": "MOMENT 1"
+      },
+      "animation": "champion",
+      "transition": {
+        "type": "flash",
+        "duration": 0.3
+      },
+      "clips": [
+        {
+          "src": "videos/test/clip-1.mp4",
+          "motion": "zoom-out"
+        }
+      ],
+      "narration": {
+        "src": "audio/test/rank-1.m4a",
+        "at": 0.2,
+        "volume": 1
+      },
+      "subtitles": [
+        {
+          "ja": "第1位の字幕",
+          "en": "Subtitle 1",
+          "highlight": [
+            "第1位"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ending",
+      "duration": 2.5,
+      "transition": {
+        "type": "fade",
+        "duration": 0.3
+      },
+      "lines": [
+        {
+          "text": "YOUR FAVORITE?",
+          "color": "accent",
+          "size": 190
+        }
+      ]
+    }
+  ]
+}
