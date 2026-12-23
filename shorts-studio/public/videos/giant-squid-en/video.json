@@ -1,12 +1,12 @@
 {
   "fps": 30,
   "voice": {
-    "volume": 0.88
+    "volume": 0.75
   },
   "bgm": {
     "file": "bgm",
-    "volume": 0.6,
-    "volumeWhileVoice": 0.24
+    "volume": 0.42,
+    "volumeWhileVoice": 0.18
   },
   "scenes": [
     {
@@ -43,12 +43,12 @@
         {
           "file": "boom",
           "at": 0,
-          "volume": 0.8
+          "volume": 0.48
         },
         {
           "file": "sonar",
           "at": 1.4,
-          "volume": 0.35
+          "volume": 0.21
         }
       ]
     },
@@ -112,12 +112,12 @@
         {
           "file": "whoosh",
           "at": 0,
-          "volume": 0.5
+          "volume": 0.3
         },
         {
           "file": "tick",
           "at": 2.4,
-          "volume": 0.4
+          "volume": 0.24
         }
       ]
     },
@@ -156,12 +156,12 @@
         {
           "file": "whoosh",
           "at": 0,
-          "volume": 0.4
+          "volume": 0.24
         },
         {
           "file": "tick",
           "at": 0.6,
-          "volume": 0.4
+          "volume": 0.24
         }
       ]
     },
@@ -220,7 +220,7 @@
         {
           "file": "sonar",
           "at": 0.8,
-          "volume": 0.45
+          "volume": 0.27
         }
       ]
     },
@@ -270,12 +270,12 @@
         {
           "file": "boom",
           "at": 0,
-          "volume": 0.6
+          "volume": 0.36
         },
         {
           "file": "whoosh",
           "at": 2.4,
-          "volume": 0.45
+          "volume": 0.27
         }
       ]
     },
@@ -335,7 +335,7 @@
         {
           "file": "heartbeat",
           "at": 0,
-          "volume": 0.8
+          "volume": 0.48
         }
       ]
     },
@@ -388,7 +388,7 @@
         {
           "file": "shutter",
           "at": 3.4,
-          "volume": 0.6
+          "volume": 0.36
         }
       ]
     },
@@ -424,12 +424,12 @@
         {
           "file": "sonar",
           "at": 0.2,
-          "volume": 0.35
+          "volume": 0.21
         },
         {
           "file": "boom",
           "at": 1.8,
-          "volume": 0.7
+          "volume": 0.42
         }
       ]
     }
