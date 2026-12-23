@@ -1,0 +1,478 @@
+{
+  "fps": 30,
+  "depthMeter": false,
+  "colors": {
+    "background": "#030818",
+    "glow": "#23358f"
+  },
+  "voice": {
+    "volume": 0.75
+  },
+  "bgm": {
+    "file": "bgm",
+    "volume": 0.36,
+    "volumeWhileVoice": 0.16
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "This tiny animal may have found a way to cheat death.",
+      "subtitles": [
+        "This tiny animal may have found",
+        "a way to *cheat death*."
+      ],
+      "layers": [
+        {
+          "image": "jelly",
+          "x": 50,
+          "y": 39,
+          "width": 760,
+          "wave": 0.8,
+          "float": 1,
+          "fadeIn": 0.4,
+          "motion": "zoomIn",
+          "strength": 1.3
+        }
+      ],
+      "sfx": [
+        {
+          "file": "boom",
+          "at": 0,
+          "volume": 0.45
+        },
+        {
+          "file": "sonar",
+          "at": 1.6,
+          "volume": 0.2
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "narration": "It's called the immortal jellyfish. And it's smaller than the nail on your pinky.",
+      "subtitles": [
+        "It's called the *immortal jellyfish*.",
+        {
+          "text": "And it's smaller than",
+          "at": 2.45
+        },
+        "the nail on your *pinky*."
+      ],
+      "callouts": [
+        {
+          "value": "4.5 mm",
+          "label": "Less than 0.2 inches wide",
+          "y": 14,
+          "delay": 2.4,
+          "countUp": true
+        }
+      ],
+      "layers": [
+        {
+          "image": "pinky",
+          "x": 37,
+          "y": 73,
+          "width": 560,
+          "motion": {
+            "from": {
+              "y": 260
+            },
+            "to": {
+              "y": 0
+            }
+          }
+        },
+        {
+          "image": "jelly",
+          "x": 79,
+          "y": 42,
+          "width": 200,
+          "wave": 0.35,
+          "float": 0.35,
+          "delay": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "file": "whoosh",
+          "at": 0,
+          "volume": 0.28
+        },
+        {
+          "file": "tick",
+          "at": 2.4,
+          "volume": 0.24
+        }
+      ]
+    },
+    {
+      "id": "normal",
+      "narration": "Most jellyfish grow up, reproduce, and die.",
+      "subtitles": [
+        "Most jellyfish grow up,",
+        "reproduce, and *die*."
+      ],
+      "layers": [
+        {
+          "image": "jelly",
+          "x": 50,
+          "y": 38,
+          "width": 560,
+          "brightness": 0.45,
+          "wave": 0.5,
+          "float": 0.4,
+          "fadeOut": 1.3,
+          "motion": {
+            "from": {
+              "y": -120
+            },
+            "to": {
+              "y": 260,
+              "rotate": 28,
+              "scale": 0.85
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "trigger",
+      "narration": "But when this one is injured, starving, or old, it does something astonishing.",
+      "subtitles": [
+        "But when this one is *injured*,",
+        "*starving*, or *old*,",
+        "it does something astonishing."
+      ],
+      "layers": [
+        {
+          "image": "jelly",
+          "x": 50,
+          "y": 40,
+          "width": 680,
+          "wave": 1.2,
+          "float": 0.6,
+          "pulse": 0.04,
+          "brightness": 0.8,
+          "motion": "zoomIn",
+          "strength": 1.6
+        }
+      ],
+      "sfx": [
+        {
+          "file": "heartbeat",
+          "at": 0,
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "id": "blob",
+      "narration": "Its body collapses into a tiny blob.",
+      "subtitles": [
+        "Its body collapses",
+        "into a tiny *blob*."
+      ],
+      "minSeconds": 3.5,
+      "layers": [
+        {
+          "image": "jelly",
+          "x": 50,
+          "y": 40,
+          "width": 620,
+          "wave": 0.8,
+          "fadeIn": 0.1,
+          "fadeOut": 2.2,
+          "motion": {
+            "from": {
+              "scale": 1.1
+            },
+            "to": {
+              "scale": 0.25
+            }
+          }
+        },
+        {
+          "image": "blob",
+          "x": 50,
+          "y": 40,
+          "width": 400,
+          "float": 0.6,
+          "pulse": 0.04,
+          "delay": 0.9,
+          "fadeIn": 0.7,
+          "motion": {
+            "from": {
+              "scale": 0.7
+            },
+            "to": {
+              "scale": 1.1
+            }
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "file": "whoosh",
+          "at": 0.6,
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": "polyp",
+      "narration": "Then, in as little as a day or two, it becomes a polyp again. Its own childhood.",
+      "subtitles": [
+        "Then, in as little as *a day or two*,",
+        "it becomes a *polyp* again.",
+        "Its own childhood."
+      ],
+      "layers": [
+        {
+          "image": "polyp",
+          "x": 50,
+          "y": 42,
+          "width": 640,
+          "wave": 0,
+          "float": 0.25,
+          "fadeIn": 0.8,
+          "motion": {
+            "from": {
+              "scale": 0.7,
+              "y": 140
+            },
+            "to": {
+              "scale": 1.05,
+              "y": 0
+            }
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "file": "sonar",
+          "at": 0.3,
+          "volume": 0.2
+        }
+      ]
+    },
+    {
+      "id": "analogy",
+      "narration": "It's like a butterfly turning back into a caterpillar.",
+      "subtitles": [
+        "It's like a *butterfly* turning back",
+        "into a *caterpillar*."
+      ],
+      "layers": [
+        {
+          "image": "butterfly",
+          "x": 50,
+          "y": 23,
+          "width": 620,
+          "float": 0.9,
+          "pulse": 0.03
+        },
+        {
+          "image": "arrow",
+          "x": 50,
+          "y": 41.5,
+          "width": 110,
+          "delay": 1,
+          "motion": {
+            "from": {
+              "y": -50
+            },
+            "to": {
+              "y": 0
+            }
+          }
+        },
+        {
+          "image": "caterpillar",
+          "x": 50,
+          "y": 55,
+          "width": 600,
+          "float": 0.4,
+          "delay": 1.5,
+          "motion": {
+            "from": {
+              "y": -60
+            },
+            "to": {
+              "y": 0
+            }
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "file": "whoosh",
+          "at": 1,
+          "volume": 0.28
+        }
+      ]
+    },
+    {
+      "id": "cycle",
+      "narration": "And in theory, it can do this over and over again.",
+      "subtitles": [
+        "And in theory, it can do this",
+        "*over and over again*."
+      ],
+      "layers": [
+        {
+          "image": "ring",
+          "x": 50,
+          "y": 39,
+          "width": 820
+        },
+        {
+          "image": "jelly",
+          "x": 50,
+          "y": 21.5,
+          "width": 230,
+          "float": 0.3,
+          "wave": 0.4,
+          "delay": 0.2
+        },
+        {
+          "image": "blob",
+          "x": 76,
+          "y": 49,
+          "width": 180,
+          "float": 0.3,
+          "delay": 0.6
+        },
+        {
+          "image": "polyp",
+          "x": 24,
+          "y": 48,
+          "width": 230,
+          "float": 0.3,
+          "delay": 1
+        }
+      ],
+      "sfx": [
+        {
+          "file": "tick",
+          "at": 0.2,
+          "volume": 0.18
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "narration": "But it isn't invincible. Many still get eaten, or die of disease.",
+      "subtitles": [
+        "But it isn't *invincible*.",
+        "Many still get eaten,",
+        "or die of disease."
+      ],
+      "layers": [
+        {
+          "image": "jelly",
+          "x": 24,
+          "y": 39,
+          "width": 230,
+          "wave": 0.5,
+          "float": 0.8
+        },
+        {
+          "image": "fish",
+          "x": 68,
+          "y": 39,
+          "width": 900,
+          "wave": 0.4,
+          "float": 0.3,
+          "delay": 0.6,
+          "motion": {
+            "from": {
+              "x": 600
+            },
+            "to": {
+              "x": 60
+            }
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "file": "boom",
+          "at": 0.8,
+          "volume": 0.4
+        }
+      ]
+    },
+    {
+      "id": "dna",
+      "narration": "Now, scientists are reading its DNA for clues about aging.",
+      "subtitles": [
+        "Now, scientists are reading its *DNA*",
+        {
+          "text": "for clues about *aging*.",
+          "at": 2.9
+        }
+      ],
+      "layers": [
+        {
+          "image": "dna",
+          "x": 50,
+          "y": 35,
+          "width": 420,
+          "motion": {
+            "from": {
+              "y": 90,
+              "rotate": 14
+            },
+            "to": {
+              "y": -60,
+              "rotate": 14
+            }
+          }
+        },
+        {
+          "image": "jelly",
+          "x": 50,
+          "y": 35,
+          "width": 700,
+          "opacity": 0.16,
+          "float": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "file": "sonar",
+          "at": 0.2,
+          "volume": 0.2
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "narration": "So, if you could start over, would you?",
+      "subtitles": [
+        "So, if you could *start over*...",
+        "would you?"
+      ],
+      "minSeconds": 4.2,
+      "layers": [
+        {
+          "image": "jelly",
+          "x": 50,
+          "y": 38,
+          "width": 640,
+          "wave": 0.9,
+          "float": 1.1,
+          "motion": "zoomOut",
+          "strength": 1.4
+        }
+      ],
+      "sfx": [
+        {
+          "file": "boom",
+          "at": 0.2,
+          "volume": 0.35
+        }
+      ]
+    }
+  ]
+}
