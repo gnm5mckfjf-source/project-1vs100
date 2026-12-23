@@ -1,4 +1,4 @@
-import { useAudioData, visualizeAudio } from "@remotion/media-utils";
+import { useAudioData, visualizeAudio, type MediaUtilsAudioData } from "@remotion/media-utils";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   cancelRender,
@@ -12,24 +12,42 @@ import {
 import { heartbeat, motionProgress, poses, type Pose } from "../components/Layer";
 import type { LayerData, LoadedScene, LoadedVideo } from "../lib/load";
 
-const DOT = 4; // 1ドット = 動画の4px
-const W = 1080 / DOT;
-const H = 1920 / DOT;
+export const DOT = 4; // 1ドット = 動画の4px
+export const W = 1080 / DOT;
+export const H = 1920 / DOT;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 // 市松状に少しずつ切り替えるための順番表
-const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+export const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
 /** 拍の頭で1、次の拍までに0へ戻る */
 export const beatPulse = (beat: number) => Math.exp(-5 * (beat - Math.floor(beat + 1e-6)));
+
+/** その瞬間の音を、低音から高音まで18本の強さ(0〜1)にする */
+export const soundBars = (audio: MediaUtilsAudioData, seconds: number, fps: number) => {
+  const spectrum = visualizeAudio({
+    audioData: audio,
+    frame: Math.floor((seconds % audio.durationInSeconds) * fps),
+    fps,
+    numberOfSamples: 512,
+    optimizeFor: "speed",
+  });
+  // 低音ほど細かく、高音ほどまとめる
+  return new Array(18).fill(0).map((_, i) => {
+    const from = Math.floor(2 ** (i / 2.25)) - 1;
+    const to = Math.max(from + 1, Math.floor(2 ** ((i + 1) / 2.25)) - 1);
+    const peak = Math.max(...spectrum.slice(from, to));
+    return Math.min(1, Math.sqrt(peak) * (1.3 + i * 0.14));
+  });
+};
 
 type Beat = { position: number; strength: number; bars: number[] };
 type Images = Map<string, HTMLImageElement>;
 
 // BGMがないときに渡す、ごく短い無音のWAV
-const SILENCE =
+export const SILENCE =
   "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";
 
-const loadImage = (src: string) =>
+export const loadImage = (src: string) =>
   new Promise<HTMLImageElement>((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);
@@ -266,21 +284,7 @@ export const PixelStage: React.FC<{ loaded: LoadedVideo }> = ({ loaded }) => {
     if (video.beat) {
       let bars: number[] = [];
       if (video.beat.equalizer && audio && loaded.bgmSrc) {
-        const at = (t + video.beat.musicStart) % audio.durationInSeconds;
-        const spectrum = visualizeAudio({
-          audioData: audio,
-          frame: Math.floor(at * fps),
-          fps,
-          numberOfSamples: 512,
-          optimizeFor: "speed",
-        });
-        // 低音ほど細かく、高音ほどまとめて18本にする
-        bars = new Array(18).fill(0).map((_, i) => {
-          const from = Math.floor(2 ** (i / 2.25)) - 1;
-          const to = Math.max(from + 1, Math.floor(2 ** ((i + 1) / 2.25)) - 1);
-          const peak = Math.max(...spectrum.slice(from, to));
-          return Math.min(1, Math.sqrt(peak) * (1.3 + i * 0.14));
-        });
+        bars = soundBars(audio, t + video.beat.musicStart, fps);
       }
       beat = { position: (t * video.beat.bpm) / 60, strength: video.beat.strength, bars };
     }

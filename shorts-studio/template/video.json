@@ -3,6 +3,7 @@
   "voice": { "speaker": 11, "speed": 1.05, "intonation": 1.1, "volume": 1.25 },
   "bgm": { "file": "bgm", "volume": 0.6, "volumeWhileVoice": 0.24 },
   "credit": "VOICEVOX:玄野武宏",
+  "ending": {},
   "scenes": [
     {
       "id": "hook",

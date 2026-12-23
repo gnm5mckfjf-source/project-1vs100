@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { findAudio, findImage, findVoice, voiceCandidates } from "../src/lib/assets.mjs";
-import { beatsToSeconds, formatIssues, videoSchema } from "../src/lib/schema.mjs";
+import { beatsToSeconds, endingSeconds, formatIssues, videoSchema } from "../src/lib/schema.mjs";
 import { buildTimeline } from "../src/lib/timeline.mjs";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -43,8 +43,9 @@ export const readVideo = (id) => {
   return beatsToSeconds(parsed.data);
 };
 
-export const listFiles = (id, folder) => {
-  const dir = path.join(VIDEOS, id, folder);
+export const listFiles = (id, folder) => filesIn(path.join(VIDEOS, id, folder));
+
+const filesIn = (dir) => {
   return existsSync(dir)
     ? readdirSync(dir).filter((f) => !f.startsWith(".") && statSync(path.join(dir, f)).isFile())
     : [];
@@ -106,12 +107,22 @@ export const inspect = (id) => {
   });
   if (!findAudio(audio, video.bgm.file)) notes.push(`audio/ に「${video.bgm.file}」がないためBGMなしになります`);
 
-  const { scenes, totalSeconds } = buildTimeline(video, seconds);
+  if (video.ending?.enabled) {
+    const brand = filesIn(path.join(ROOT, "public", "brand"));
+    for (const k of ["mascot", "logo"]) {
+      if (!findImage(brand, video.ending[k])) errors.push(`エンディング: public/brand/ に「${video.ending[k]}」がありません`);
+    }
+    if (!findAudio(brand, video.ending.bgm)) notes.push(`エンディング: public/brand/ に「${video.ending.bgm}」がないため無音になります`);
+  }
+
+  const { scenes, totalSeconds: main } = buildTimeline(video, seconds);
+  const totalSeconds = main + endingSeconds(video);
   console.log(`\n■ ${id}: 合計 ${totalSeconds.toFixed(1)} 秒`);
   scenes.forEach((s, i) => {
     const voice = seconds[i] === null ? "音声なし" : `音声 ${seconds[i].toFixed(1)}秒`;
     console.log(`  ${String(i + 1).padStart(2)}. ${s.from.toFixed(1).padStart(5)}秒〜  ${video.scenes[i].id}（${voice}）`);
   });
+  if (video.ending?.enabled) console.log(`  ＋. ${main.toFixed(1).padStart(5)}秒〜  エンディング（${endingSeconds(video).toFixed(1)}秒）`);
   if (totalSeconds > 60) notes.push(`60秒を超えています（${totalSeconds.toFixed(1)}秒）。約45秒にするなら原稿を短くしてください`);
   for (const n of notes) console.log(`⚠️  ${n}`);
   for (const e of errors) console.log(`❌ ${e}`);

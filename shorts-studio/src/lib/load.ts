@@ -3,7 +3,7 @@ import { getStaticFiles } from "@remotion/studio";
 import { staticFile } from "remotion";
 import type { z } from "zod";
 import { findAudio, findImage, findVoice } from "./assets.mjs";
-import { beatsToSeconds, formatIssues, videoSchema } from "./schema.mjs";
+import { beatsToSeconds, endingSeconds, formatIssues, videoSchema } from "./schema.mjs";
 import { buildTimeline } from "./timeline.mjs";
 
 export type Video = z.infer<typeof videoSchema>;
@@ -25,13 +25,22 @@ export type LoadedVideo = {
   video: Video;
   scenes: LoadedScene[];
   bgmSrc: string | null;
-  totalSeconds: number;
+  totalSeconds: number; // 本編の長さ（エンディングは含まない）
+  ending: LoadedEnding | null;
+};
+
+export type LoadedEnding = {
+  config: NonNullable<Video["ending"]>;
+  seconds: number;
+  mascotSrc: string | null;
+  glassesSrc: string | null;
+  logoSrc: string | null;
+  bgmSrc: string | null;
 };
 
 export const loadVideo = async (id: string): Promise<LoadedVideo> => {
   const all = getStaticFiles();
-  const folder = (name: string) => {
-    const prefix = `videos/${id}/${name}/`;
+  const folder = (name: string, prefix = `videos/${id}/${name}/`) => {
     const entries = all.filter((f) => f.name.startsWith(prefix));
     return {
       names: entries.map((f) => f.name.slice(prefix.length)),
@@ -45,6 +54,7 @@ export const loadVideo = async (id: string): Promise<LoadedVideo> => {
   const images = folder("images");
   const voices = folder("voice");
   const audio = folder("audio");
+  const brand = folder("brand", "brand/");
 
   const response = await fetch(staticFile(`videos/${id}/video.json`), {
     cache: "no-store",
@@ -73,8 +83,19 @@ export const loadVideo = async (id: string): Promise<LoadedVideo> => {
   );
   const timeline = buildTimeline(video, voiceSeconds);
 
+  const e = video.ending;
   return {
     video,
+    ending: e?.enabled
+      ? {
+          config: e,
+          seconds: endingSeconds(video),
+          mascotSrc: brand.src(findImage(brand.names, e.mascot)),
+          glassesSrc: brand.src(findImage(brand.names, e.glasses)),
+          logoSrc: brand.src(findImage(brand.names, e.logo)),
+          bgmSrc: brand.src(findAudio(brand.names, e.bgm)),
+        }
+      : null,
     bgmSrc: audio.src(findAudio(audio.names, video.bgm.file)),
     totalSeconds: timeline.totalSeconds,
     scenes: video.scenes.map((s, i) => ({

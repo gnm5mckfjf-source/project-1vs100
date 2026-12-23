@@ -5,6 +5,7 @@ import { DepthMeter } from "./components/DepthMeter";
 import { Scene } from "./components/Scene";
 import { Soundtrack } from "./components/Soundtrack";
 import { Subtitles } from "./components/Subtitles";
+import { Ending } from "./ending/Ending";
 import type { LoadedVideo } from "./lib/load";
 import { PixelVideo } from "./pixel/PixelVideo";
 
@@ -17,6 +18,22 @@ export type ShortVideoProps = {
 export const ShortVideo: React.FC<ShortVideoProps> = ({ loaded }) => {
   const { fps } = useVideoConfig();
   if (!loaded) return null;
+  if (!loaded.ending) return <MainVideo loaded={loaded} />;
+  const main = Math.round(loaded.totalSeconds * fps);
+  return (
+    <>
+      <Sequence name="本編" durationInFrames={main}>
+        <MainVideo loaded={loaded} />
+      </Sequence>
+      <Sequence name="エンディング" from={main} premountFor={fps}>
+        <Ending ending={loaded.ending} />
+      </Sequence>
+    </>
+  );
+};
+
+const MainVideo: React.FC<{ loaded: LoadedVideo }> = ({ loaded }) => {
+  const { fps } = useVideoConfig();
   const { video, scenes } = loaded;
   if (video.style === "pixel") return <PixelVideo loaded={loaded} />;
   const { colors, transitionSeconds } = video;

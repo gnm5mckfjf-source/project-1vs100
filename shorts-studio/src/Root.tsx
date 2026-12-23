@@ -40,7 +40,9 @@ export const Root: React.FC = () => {
         const { fps } = loaded.video;
         return {
           fps,
-          durationInFrames: Math.round(loaded.totalSeconds * fps),
+          durationInFrames: 
+            Math.round(loaded.totalSeconds * fps) +
+            Math.round((loaded.ending?.seconds ?? 0) * fps),
           props: { ...props, loaded },
         };
       }}

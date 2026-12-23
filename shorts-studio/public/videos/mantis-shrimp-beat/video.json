@@ -16,6 +16,7 @@
     "file": "bgm",
     "volume": 0.6
   },
+  "ending": {},
   "scenes": [
     {
       "id": "hook",

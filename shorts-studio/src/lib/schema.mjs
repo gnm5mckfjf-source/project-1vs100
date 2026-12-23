@@ -126,6 +126,24 @@ const scene = z.strictObject({
   labels: z.array(label).default([]),
 });
 
+// 共通エンディング。素材は public/brand/ にあり、全動画で同じものを使う
+const ending = z.strictObject({
+  enabled: z.boolean().default(true),
+  bpm: z.number().min(60).max(220).default(150),
+  musicStart: z.number().min(0).default(0), // 曲の何秒目を1拍目にするか
+  beats: z.number().int().min(4).max(32).default(8), // 全体の長さ（拍）
+  drop: z.number().int().min(1).max(16).default(2), // 何拍目でロゴと閃光を出すか
+  bgm: z.string().default("ending-bgm"), // ↓ public/brand/ 内のファイル名
+  mascot: z.string().default("mascot"),
+  glasses: z.string().default("mascot-glasses"), // サングラスの光る範囲（なくてもよい）
+  logo: z.string().default("logo"),
+  tagline: z.string().default("STAY CURIOUS."),
+  volume: volume.default(0.6),
+  flash: z.number().min(0).max(1).default(1), // 閃光の強さ
+  shake: z.number().min(0).max(3).default(1),
+  glow: z.number().min(0).max(3).default(1),
+});
+
 export const videoSchema = z.strictObject({
   style: z.enum(["smooth", "pixel"]).default("smooth"), // pixel = 16bit風ドット絵
   // これを書くと、場面の中の時間（seconds, at, delay など）はすべて「秒」ではなく「拍」になる
@@ -166,8 +184,12 @@ export const videoSchema = z.strictObject({
       volumeWhileVoice: volume.default(0.25),
     })
     .prefault({}),
+  ending: ending.optional(), // 書くと最後に公式エンディングが付く
   credit: z.string().default(""), // 最後の場面に小さく出すクレジット
   scenes: z.array(scene).min(1),
+}).refine((v) => !v.ending || v.ending.drop < v.ending.beats, {
+  path: ["ending", "drop"],
+  message: "drop は beats より小さくしてください",
 });
 
 /** beat があるとき、拍で書かれた時間をすべて秒に直す */
@@ -198,6 +220,10 @@ export const beatsToSeconds = (video) => {
     })),
   };
 };
+
+/** エンディングの長さ（秒）。付けないときは 0 */
+export const endingSeconds = (video) =>
+  video.ending?.enabled ? (video.ending.beats * 60) / video.ending.bpm : 0;
 
 /** zod のエラーを「どこが・なぜ」の1行ずつに直す */
 export const formatIssues = (error) =>
