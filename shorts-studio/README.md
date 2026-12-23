@@ -1,7 +1,7 @@
 # Shorts Studio
 
 素材と音声を入れ替えるだけで、縦型ショート動画（1080×1920）を作れる Remotion プロジェクトです。
-最初の1本として「巨大イカ（giant-squid）」が入っています。
+「巨大イカ」の日本語音声版（giant-squid）と、海外向けの英語版（giant-squid-en）が入っています。
 
 ## 1. 準備（最初の1回だけ）
 
@@ -98,6 +98,14 @@ npm run new blue-whale
 3. `npm run voice blue-whale`
 4. `npm run studio` で確認
 5. `npm run render blue-whale`
+
+### 英語版（giant-squid-en）について
+
+海外向けの `giant-squid-en` は、英語の音声AI「Kokoro」（af_heart の声）で作った WAV を使っています。
+
+- VOICEVOX は日本語用なので、英語の原稿に `npm run voice` は使わないでください。
+- 声を替えるときは、好きな英語の音声AIで `video.json` の `narration` を場面ごとに読み上げ、`01.wav`〜`08.wav` として `voice/` に入れます。
+- 一部の字幕は `at` で時刻を固定しています。声を替えてずれたら、`at` の秒数を直してください。
 
 ## 5. video.json の書き方
 

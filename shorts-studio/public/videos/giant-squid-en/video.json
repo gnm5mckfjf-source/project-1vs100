@@ -1,0 +1,437 @@
+{
+  "fps": 30,
+  "voice": {
+    "volume": 0.88
+  },
+  "bgm": {
+    "file": "bgm",
+    "volume": 0.6,
+    "volumeWhileVoice": 0.24
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Far below the sunlight, in near-total darkness, a real-life sea monster is hunting.",
+      "subtitles": [
+        "Far below the sunlight,",
+        "in near-total darkness,",
+        "a *real-life sea monster* is hunting."
+      ],
+      "depth": 600,
+      "layers": [
+        {
+          "image": "squid",
+          "x": 56,
+          "y": 46,
+          "width": 760,
+          "rotate": 14,
+          "brightness": 0.32,
+          "wave": 1,
+          "float": 0.8,
+          "motion": "zoomIn",
+          "strength": 1.8,
+          "fadeIn": 0.8
+        },
+        {
+          "image": "seafloor",
+          "fit": "cover",
+          "motion": "panUp",
+          "strength": 0.8
+        }
+      ],
+      "sfx": [
+        {
+          "file": "boom",
+          "at": 0,
+          "volume": 0.8
+        },
+        {
+          "file": "sonar",
+          "at": 1.4,
+          "volume": 0.35
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "narration": "Meet the giant squid. It can grow to about forty-three feet long. That's longer than a city bus.",
+      "subtitles": [
+        "Meet the *giant squid*.",
+        "It can grow to about *43 feet* long.",
+        {
+          "text": "That's longer than a city bus.",
+          "at": 4.6
+        }
+      ],
+      "depth": 700,
+      "callouts": [
+        {
+          "value": "43 ft",
+          "label": "13 meters, maximum total length",
+          "y": 18,
+          "delay": 2.4,
+          "countUp": true
+        }
+      ],
+      "layers": [
+        {
+          "image": "squid",
+          "x": 50,
+          "y": 39,
+          "width": 330,
+          "rotate": 90,
+          "wave": 0.4,
+          "float": 0.4,
+          "motion": {
+            "from": {
+              "x": 260
+            },
+            "to": {
+              "x": 0
+            }
+          }
+        },
+        {
+          "image": "bus",
+          "x": 47,
+          "y": 55,
+          "width": 830,
+          "delay": 4.0,
+          "fadeIn": 0.7,
+          "motion": {
+            "from": {
+              "x": -120
+            },
+            "to": {
+              "x": 0
+            }
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "file": "whoosh",
+          "at": 0,
+          "volume": 0.5
+        },
+        {
+          "file": "tick",
+          "at": 2.4,
+          "volume": 0.4
+        }
+      ]
+    },
+    {
+      "id": "eye",
+      "narration": "Its eyes can be nearly eleven inches across. That's bigger than a basketball.",
+      "subtitles": [
+        "Its eyes can be nearly *11 inches* across.",
+        {
+          "text": "That's bigger than a *basketball*.",
+          "at": 3.45
+        }
+      ],
+      "depth": 750,
+      "callouts": [
+        {
+          "value": "10.6 in",
+          "label": "27 cm across",
+          "y": 15,
+          "delay": 0.6,
+          "countUp": true
+        }
+      ],
+      "layers": [
+        {
+          "image": "eye",
+          "x": 50,
+          "y": 46,
+          "width": 780,
+          "motion": "zoomIn",
+          "strength": 1.2,
+          "float": 0.4
+        }
+      ],
+      "sfx": [
+        {
+          "file": "whoosh",
+          "at": 0,
+          "volume": 0.4
+        },
+        {
+          "file": "tick",
+          "at": 0.6,
+          "volume": 0.4
+        }
+      ]
+    },
+    {
+      "id": "vision",
+      "narration": "Some scientists think they evolved to spot a faint glow, stirred up by an approaching predator.",
+      "subtitles": [
+        "Some scientists think they evolved",
+        "to spot a *faint glow*,",
+        {
+          "text": "stirred up by an *approaching predator*.",
+          "at": 3.8
+        }
+      ],
+      "depth": 800,
+      "layers": [
+        {
+          "image": "whale",
+          "x": 51,
+          "y": 40,
+          "width": 860,
+          "brightness": 0.18,
+          "wave": 0.5,
+          "motion": {
+            "from": {
+              "x": 160,
+              "scale": 0.85
+            },
+            "to": {
+              "x": -20,
+              "scale": 1.12
+            }
+          }
+        },
+        {
+          "image": "whale-glow",
+          "x": 51,
+          "y": 40,
+          "width": 860,
+          "delay": 0.8,
+          "fadeIn": 1.8,
+          "wave": 0.5,
+          "motion": {
+            "from": {
+              "x": 160,
+              "scale": 0.85
+            },
+            "to": {
+              "x": -20,
+              "scale": 1.12
+            }
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "file": "sonar",
+          "at": 0.8,
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "id": "predator",
+      "narration": "That predator? The sperm whale. And many still carry the scars left by squid suckers.",
+      "subtitles": [
+        "That predator?",
+        "The *sperm whale*.",
+        "And many still carry the scars",
+        "left by *squid suckers*."
+      ],
+      "depth": 900,
+      "layers": [
+        {
+          "image": "whale",
+          "x": 50,
+          "y": 31,
+          "width": 980,
+          "wave": 0.5,
+          "float": 0.5,
+          "motion": "panLeft",
+          "strength": 0.7
+        },
+        {
+          "image": "tentacle",
+          "x": 54,
+          "y": 51,
+          "width": 900,
+          "wave": 0.7,
+          "float": 0.6,
+          "delay": 2.4,
+          "fadeIn": 0.8,
+          "motion": {
+            "from": {
+              "x": 180,
+              "y": 120
+            },
+            "to": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "file": "boom",
+          "at": 0,
+          "volume": 0.6
+        },
+        {
+          "file": "whoosh",
+          "at": 2.4,
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "id": "hearts",
+      "narration": "The giant squid has three hearts, pumping blue blood.",
+      "subtitles": [
+        "The giant squid has *three hearts*,",
+        "pumping *blue blood*."
+      ],
+      "depth": 900,
+      "callouts": [
+        {
+          "value": "3 hearts",
+          "label": "Copper-based blue blood",
+          "y": 15,
+          "delay": 0.4
+        }
+      ],
+      "layers": [
+        {
+          "image": "squid",
+          "x": 50,
+          "y": 56,
+          "width": 560,
+          "brightness": 0.3,
+          "wave": 0.6,
+          "float": 0.4
+        },
+        {
+          "image": "heart",
+          "x": 50,
+          "y": 36,
+          "width": 290,
+          "pulse": 0.1,
+          "delay": 0.4
+        },
+        {
+          "image": "heart",
+          "x": 28,
+          "y": 45,
+          "width": 210,
+          "pulse": 0.1,
+          "delay": 0.7
+        },
+        {
+          "image": "heart",
+          "x": 72,
+          "y": 45,
+          "width": 210,
+          "pulse": 0.1,
+          "delay": 1,
+          "flip": true
+        }
+      ],
+      "sfx": [
+        {
+          "file": "heartbeat",
+          "at": 0,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "id": "first-photo",
+      "narration": "No one had photographed one alive in the deep, until 2004, off Japan's Ogasawara Islands.",
+      "subtitles": [
+        "No one had photographed one",
+        "alive in the deep,",
+        {
+          "text": "until *2004*,",
+          "at": 3.35
+        },
+        {
+          "text": "off Japan's Ogasawara Islands.",
+          "at": 5.0
+        }
+      ],
+      "depth": 900,
+      "callouts": [
+        {
+          "value": "2004",
+          "label": "First photos of a live giant squid in the wild",
+          "y": 13,
+          "delay": 3.4
+        }
+      ],
+      "layers": [
+        {
+          "image": "squid",
+          "x": 52,
+          "y": 44.5,
+          "width": 330,
+          "rotate": -24,
+          "brightness": 0.85,
+          "wave": 1,
+          "float": 1,
+          "motion": "zoomOut",
+          "strength": 1.4
+        },
+        {
+          "image": "viewfinder",
+          "x": 50,
+          "y": 44.5,
+          "width": 670,
+          "fadeIn": 0.3
+        }
+      ],
+      "sfx": [
+        {
+          "file": "shutter",
+          "at": 3.4,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "narration": "So, what else is down there, that no one has ever seen?",
+      "subtitles": [
+        "So, what else is down there,",
+        "that *no one has ever seen*?"
+      ],
+      "depth": 1000,
+      "minSeconds": 5.5,
+      "layers": [
+        {
+          "image": "eye",
+          "x": 50,
+          "y": 40,
+          "width": 620,
+          "brightness": 0.75,
+          "delay": 1.6,
+          "fadeIn": 1.6,
+          "motion": "zoomIn",
+          "strength": 1.2
+        },
+        {
+          "image": "seafloor",
+          "fit": "cover",
+          "motion": "zoomIn",
+          "strength": 0.7
+        }
+      ],
+      "sfx": [
+        {
+          "file": "sonar",
+          "at": 0.2,
+          "volume": 0.35
+        },
+        {
+          "file": "boom",
+          "at": 1.8,
+          "volume": 0.7
+        }
+      ]
+    }
+  ]
+}
