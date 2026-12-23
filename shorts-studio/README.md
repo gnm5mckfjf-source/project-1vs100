@@ -1,0 +1,164 @@
+# Shorts Studio
+
+素材と音声を入れ替えるだけで、縦型ショート動画（1080×1920）を作れる Remotion プロジェクトです。
+最初の1本として「巨大イカ（giant-squid）」が入っています。
+
+## 1. 準備（最初の1回だけ）
+
+### ① Node.js を入れる
+
+[nodejs.org](https://nodejs.org/) から **LTS 版**を入れます（バージョン20以上）。
+
+### ② このフォルダをターミナルで開く
+
+- **Windows**: `shorts-studio` フォルダを開き、上のアドレス欄に `cmd` と入力して Enter
+- **Mac**: ターミナルに `cd `（最後に半角スペース）と入力し、`shorts-studio` フォルダを画面にドラッグして Enter
+
+### ③ 必要な部品を入れる
+
+```
+npm install
+```
+
+### ④ PCの状態を確認する
+
+```
+npm run doctor
+```
+
+`❌` が出たら、その下の `→` の案内に従ってください。このコマンドはPCの設定を変更しません。
+
+### ⑤ VOICEVOX を入れる（音声を作るとき）
+
+[voicevox.hiroshiba.jp](https://voicevox.hiroshiba.jp/) から入れて起動しておきます。
+
+## 2. 動画を見る・書き出す
+
+```
+npm run studio
+```
+
+ブラウザが開きます。左の `giant-squid` を選んで再生します。終わるときはターミナルで `Ctrl + C` を押します。
+
+```
+npm run render giant-squid
+```
+
+`out/giant-squid.mp4` ができます。同じ名前の動画があれば `giant-squid-2.mp4` のように番号が付き、上書きしません。
+初回だけ、書き出し用のブラウザが自動でダウンロードされます。
+
+## 3. 素材を差し替える
+
+```
+public/videos/giant-squid/
+├── video.json   台本と演出
+├── images/      画像
+├── voice/       VOICEVOX の音声
+└── audio/       BGM と効果音
+```
+
+| 替えたいもの | やること |
+| --- | --- |
+| 画像 | `images/` に同じ名前で置く。`squid.png` を置けば、元の `squid.svg` より優先される |
+| 音声 | `voice/` の該当番号のファイルを外し、新しい音声を入れる |
+| BGM | `audio/` の `bgm.wav` を外し、`bgm.mp3` か `bgm.wav` を入れる |
+| 効果音 | `audio/` の同じ名前のファイルを入れ替える |
+
+- 画像は PNG / WebP / JPG / SVG、音は WAV / MP3 / M4A が使えます。主役の画像は**背景が透明な PNG** がきれいです。
+- 音声は**先頭の番号**で場面に対応します。`01.wav` も、VOICEVOX から書き出した `001_玄野武宏（ノーマル）_….wav` も1番目の場面で使われます。
+- 場面の長さ、字幕のタイミング、全体の長さは**音声の長さから自動で決まります**。
+- 元のファイルは消さずに、別のフォルダへ移しておくと安心です。
+
+素材がそろっているかは次のコマンドで確認できます。
+
+```
+npm run check giant-squid
+```
+
+### 音声を自動で作る
+
+VOICEVOX を起動したまま実行すると、`video.json` の `narration` を読み上げた WAV ができます。
+
+```
+npm run voice giant-squid
+```
+
+すでに音声がある場面は飛ばします。原稿を直した場面は、その番号の WAV を `voice/` から外してから実行してください。
+
+## 4. 次の動画を作る
+
+```
+npm run new blue-whale
+```
+
+`public/videos/blue-whale/` ができます。
+
+1. `video.json` に日本語原稿と英語字幕を書く
+2. `images/` に `subject.png` を入れる
+3. `npm run voice blue-whale`
+4. `npm run studio` で確認
+5. `npm run render blue-whale`
+
+## 5. video.json の書き方
+
+```json
+{
+  "id": "eye",
+  "narration": "日本語の原稿",
+  "subtitles": ["Its eyes are about *27 cm* across,", "among the largest."],
+  "depth": 750,
+  "callouts": [{ "value": "27 cm", "label": "Eye diameter", "countUp": true }],
+  "layers": [{ "image": "eye", "x": 50, "y": 46, "width": 780, "motion": "zoomIn", "float": 0.4 }],
+  "sfx": [{ "file": "whoosh", "at": 0, "volume": 0.4 }]
+}
+```
+
+**字幕**: `*` で囲んだ語がオレンジになります。タイミングを手で決めるときは `{ "text": "...", "at": 1.5 }`（場面が始まってからの秒数）と書きます。
+
+**画像（layers）**: 後に書いたものほど手前に表示されます。
+
+| 項目 | 意味 |
+| --- | --- |
+| `x` `y` | 画像の中心の位置（%）。`50, 50` が画面中央 |
+| `width` | 表示幅（px）。画面の幅は1080 |
+| `fit` | `"cover"` で画面いっぱい（背景写真向き） |
+| `motion` | `zoomIn` `zoomOut` `panLeft` `panRight` `panUp` `panDown` `none` |
+| `strength` | motion の強さ（標準は1） |
+| `float` | 浮遊の大きさ（0で停止） |
+| `wave` | 水中で体が揺らぐ動き。0.5〜1が目安（`fit: "cover"` では無効） |
+| `pulse` | 鼓動。0.1が目安 |
+| `fadeIn` `fadeOut` `delay` | フェードの秒数と、登場を遅らせる秒数 |
+| `opacity` `brightness` `blur` `rotate` `flip` | 透明度、明るさ、ぼかし、回転、左右反転 |
+
+動きを細かく決めるときは、始まりと終わりを書きます。
+
+```json
+"motion": { "from": { "x": 200, "scale": 0.8 }, "to": { "x": 0, "scale": 1.1 } }
+```
+
+**全体の設定**（ファイルの上のほうに書きます）
+
+| 項目 | 意味 |
+| --- | --- |
+| `targetSeconds` | 目標の長さ。短いときだけ場面の間を少し延ばす。長い場合は原稿を短くする |
+| `voice` | `speaker`（話者番号）、`speed`、`pitch`、`intonation`、`volume` |
+| `bgm` | `volume` と、声が出ている間の音量 `volumeWhileVoice` |
+| `colors` | `background` `glow` `text` `primary`（水色） `accent`（オレンジ） |
+| `depthMeter` | `false` で左の深度計を消す（深海以外の動画向け） |
+| `credit` | 最後の場面に出すクレジット |
+
+## 6. 公開前に確認すること
+
+- **VOICEVOX**: 動画か説明欄に `VOICEVOX:玄野武宏` のようなクレジットが必要です。声を変えたら `credit` も変え、その声の利用規約を確認してください。
+- **Remotion**: 個人と小規模な会社は無料で使えます。それ以外は有料ライセンスが必要です（[remotion.dev/license](https://www.remotion.dev/license)）。
+- **付属の素材**: `giant-squid` のイラスト、BGM、効果音はこのプロジェクト用に作ったものです。差し替えた素材の権利は各自で確認してください。
+
+## 困ったとき
+
+| 症状 | 対処 |
+| --- | --- |
+| `npm` が見つからない | Node.js を入れたあと、ターミナルを開き直す |
+| `video.json の書式が壊れています` | カンマの過不足や `"` の抜けを直す。最後の項目の後ろにはカンマを付けない |
+| `Unrecognized key` | 項目名のつづりを直す |
+| Studio に変更が出ない | ブラウザを再読み込みする |
+| `VOICEVOX につながりません` | VOICEVOX を起動してから実行する |

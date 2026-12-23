@@ -1,0 +1,39 @@
+{
+  "targetSeconds": 45,
+  "voice": { "speaker": 11, "speed": 1.05, "intonation": 1.1, "volume": 1.25 },
+  "bgm": { "file": "bgm", "volume": 0.6, "volumeWhileVoice": 0.24 },
+  "credit": "VOICEVOX:玄野武宏",
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "ここに、最初の一文を書きます。",
+      "subtitles": ["Write your *hook* here."],
+      "depth": 200,
+      "layers": [
+        { "image": "subject", "brightness": 0.35, "motion": "zoomIn", "strength": 1.5, "wave": 0.8, "float": 0.8 }
+      ],
+      "sfx": [{ "file": "boom", "volume": 0.8 }]
+    },
+    {
+      "id": "fact",
+      "narration": "ここに、数字を使った説明を書きます。",
+      "subtitles": ["Write a fact here,", "with a *number*."],
+      "depth": 400,
+      "callouts": [{ "value": "10 m", "label": "What the number means", "countUp": true }],
+      "layers": [
+        { "image": "subject", "y": 46, "width": 800, "motion": "panLeft", "float": 0.6 }
+      ],
+      "sfx": [{ "file": "whoosh", "volume": 0.5 }]
+    },
+    {
+      "id": "outro",
+      "narration": "ここに、最後の一文を書きます。",
+      "subtitles": ["End with a *question*?"],
+      "depth": 600,
+      "layers": [
+        { "image": "subject", "motion": "zoomOut", "strength": 1.2, "float": 0.6 }
+      ],
+      "sfx": [{ "file": "sonar", "volume": 0.4 }]
+    }
+  ]
+}
