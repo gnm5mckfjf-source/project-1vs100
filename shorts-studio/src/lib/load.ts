@@ -3,7 +3,7 @@ import { getStaticFiles } from "@remotion/studio";
 import { staticFile } from "remotion";
 import type { z } from "zod";
 import { findAudio, findImage, findVoice } from "./assets.mjs";
-import { formatIssues, videoSchema } from "./schema.mjs";
+import { beatsToSeconds, formatIssues, videoSchema } from "./schema.mjs";
 import { buildTimeline } from "./timeline.mjs";
 
 export type Video = z.infer<typeof videoSchema>;
@@ -63,7 +63,7 @@ export const loadVideo = async (id: string): Promise<LoadedVideo> => {
       `videos/${id}/video.json に間違いがあります:\n${formatIssues(parsed.error).join("\n")}`,
     );
   }
-  const video = parsed.data;
+  const video = beatsToSeconds(parsed.data) as Video;
 
   const voiceSrc = video.scenes.map((s, i) =>
     voices.src(findVoice(voices.names, s, i)),

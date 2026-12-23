@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { findAudio, findImage, findVoice, voiceCandidates } from "../src/lib/assets.mjs";
-import { formatIssues, videoSchema } from "../src/lib/schema.mjs";
+import { beatsToSeconds, formatIssues, videoSchema } from "../src/lib/schema.mjs";
 import { buildTimeline } from "../src/lib/timeline.mjs";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -40,7 +40,7 @@ export const readVideo = (id) => {
   }
   const parsed = videoSchema.safeParse(json);
   if (!parsed.success) fail(`video.json に間違いがあります\n   ${formatIssues(parsed.error).join("\n   ")}`);
-  return parsed.data;
+  return beatsToSeconds(parsed.data);
 };
 
 export const listFiles = (id, folder) => {

@@ -7,10 +7,14 @@ const MAX_EXTRA = 1.5; // targetSeconds に寄せるとき1場面に足す上限
 export const buildTimeline = (video, voiceSeconds) => {
   const base = video.scenes.map((s, i) => {
     const v = voiceSeconds[i];
-    return Math.max(s.minSeconds, v === null ? s.seconds : LEAD + v + TAIL);
+    const length = Math.max(s.minSeconds, v === null ? s.seconds : LEAD + v + TAIL);
+    if (!video.beat) return length;
+    // 場面の変わり目が必ず拍の頭に来るよう、拍の倍数に切り上げる
+    const b = 60 / video.beat.bpm;
+    return Math.ceil(length / b - 1e-6) * b;
   });
   const total = base.reduce((a, b) => a + b, 0);
-  const extra = Math.min(
+  const extra = video.beat ? 0 : Math.min(
     MAX_EXTRA,
     Math.max(0, ((video.targetSeconds ?? 0) - total) / base.length),
   );

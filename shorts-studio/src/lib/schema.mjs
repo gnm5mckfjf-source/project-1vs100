@@ -48,6 +48,7 @@ const layer = z.strictObject({
   frameStart: z.number().default(0), // コマ送りを始める時刻（秒）。マイナスなら途中のコマから
   loop: z.boolean().default(true),
   until: z.number().positive().optional(), // この秒数で消す
+  dance: z.number().min(0).max(3).default(0), // ビートに合わせて跳ねる（beat が必要）
 });
 
 const subtitle = z.union([
@@ -127,6 +128,15 @@ const scene = z.strictObject({
 
 export const videoSchema = z.strictObject({
   style: z.enum(["smooth", "pixel"]).default("smooth"), // pixel = 16bit風ドット絵
+  // これを書くと、場面の中の時間（seconds, at, delay など）はすべて「秒」ではなく「拍」になる
+  beat: z
+    .strictObject({
+      bpm: z.number().min(60).max(220),
+      musicStart: z.number().min(0).default(0), // 曲の何秒目を1拍目にするか
+      strength: z.number().min(0).max(3).default(1), // 画面の弾みの強さ
+      equalizer: z.boolean().default(true), // 音に反応するバー
+    })
+    .optional(),
   fps: z.number().int().min(24).max(60).default(30),
   targetSeconds: z.number().positive().optional(), // 短いとき間を足して近づける
   transitionSeconds: z.number().min(0).max(1.5).default(0.5),
@@ -159,6 +169,35 @@ export const videoSchema = z.strictObject({
   credit: z.string().default(""), // 最後の場面に小さく出すクレジット
   scenes: z.array(scene).min(1),
 });
+
+/** beat があるとき、拍で書かれた時間をすべて秒に直す */
+export const beatsToSeconds = (video) => {
+  if (!video.beat) return video;
+  const b = 60 / video.beat.bpm;
+  const time = (o, ...keys) => ({
+    ...o,
+    ...Object.fromEntries(
+      keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k] * b]),
+    ),
+  });
+  return {
+    ...video,
+    transitionSeconds: video.transitionSeconds * b,
+    scenes: video.scenes.map((s) => ({
+      ...time(s, "seconds", "minSeconds"),
+      layers: s.layers.map((l) => ({
+        ...time(l, "delay", "until", "fadeIn", "fadeOut", "frameStart"),
+        frameFps: l.frameFps / b, // 1拍に進むコマ数 → 1秒に進むコマ数
+      })),
+      subtitles: s.subtitles.map((x) => (typeof x === "string" ? x : time(x, "at"))),
+      callouts: s.callouts.map((x) => time(x, "delay")),
+      labels: s.labels.map((x) => time(x, "delay")),
+      sfx: s.sfx.map((x) => time(x, "at")),
+      effects: s.effects.map((x) => time(x, "at", "seconds")),
+      ...(s.panel ? { panel: time(s.panel, "delay") } : {}),
+    })),
+  };
+};
 
 /** zod のエラーを「どこが・なぜ」の1行ずつに直す */
 export const formatIssues = (error) =>

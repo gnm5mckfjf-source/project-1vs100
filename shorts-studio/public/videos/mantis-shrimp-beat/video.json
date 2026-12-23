@@ -1,0 +1,1222 @@
+{
+  "style": "pixel",
+  "beat": {
+    "bpm": 150,
+    "strength": 1.2
+  },
+  "fps": 30,
+  "transitionSeconds": 0.5,
+  "depthMeter": false,
+  "colors": {
+    "background": "#070418",
+    "primary": "#7fe3ff",
+    "accent": "#ff9a3d"
+  },
+  "bgm": {
+    "file": "bgm",
+    "volume": 0.6
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "seconds": 8,
+      "subtitles": [
+        {
+          "text": "TINY SHRIMP.",
+          "at": 0
+        },
+        {
+          "text": "INSANE",
+          "at": 2
+        },
+        {
+          "text": "*PUNCH.*",
+          "at": 4
+        },
+        {
+          "text": "FOR REAL.",
+          "at": 6
+        }
+      ],
+      "layers": [
+        {
+          "image": "bg-reef",
+          "fit": "cover",
+          "fadeIn": 0
+        },
+        {
+          "image": "snail",
+          "x": 85,
+          "y": 50,
+          "fadeIn": 0,
+          "until": 4,
+          "dance": 0.8
+        },
+        {
+          "image": "snail-broken",
+          "x": 86,
+          "y": 50,
+          "frames": 2,
+          "frameFps": 2,
+          "frameStart": 4,
+          "loop": false,
+          "delay": 4,
+          "fadeIn": 0,
+          "dance": 0.6
+        },
+        {
+          "image": "shrimp",
+          "frames": 4,
+          "frameFps": 4,
+          "fadeIn": 0,
+          "delay": 0,
+          "dance": 1,
+          "x": 38,
+          "y": 46,
+          "until": 3.6666666666666665
+        },
+        {
+          "image": "shrimp-punch",
+          "frames": 6,
+          "frameFps": 6,
+          "frameStart": 3.6666666666666665,
+          "delay": 3.6666666666666665,
+          "fadeIn": 0,
+          "x": 38,
+          "y": 46,
+          "until": 6.666666666666667
+        },
+        {
+          "image": "shrimp",
+          "frames": 4,
+          "frameFps": 4,
+          "fadeIn": 0,
+          "delay": 6.666666666666667,
+          "dance": 1,
+          "x": 38,
+          "y": 46
+        }
+      ],
+      "effects": [
+        {
+          "type": "shake",
+          "at": 4,
+          "seconds": 0.8,
+          "strength": 1.5
+        },
+        {
+          "type": "burst",
+          "at": 4,
+          "seconds": 1.6,
+          "color": "#ffd84a",
+          "x": 80,
+          "y": 47,
+          "strength": 1.5
+        },
+        {
+          "type": "flash",
+          "at": 4,
+          "seconds": 0.7,
+          "color": "#ffffff",
+          "strength": 0.9
+        },
+        {
+          "type": "shake",
+          "at": 5,
+          "seconds": 0.8,
+          "strength": 0.8
+        },
+        {
+          "type": "burst",
+          "at": 5,
+          "seconds": 1.6,
+          "color": "#ffd84a",
+          "x": 80,
+          "y": 47,
+          "strength": 0.8
+        },
+        {
+          "type": "shake",
+          "at": 6,
+          "seconds": 0.8,
+          "strength": 0.8
+        },
+        {
+          "type": "burst",
+          "at": 6,
+          "seconds": 1.6,
+          "color": "#ffd84a",
+          "x": 80,
+          "y": 47,
+          "strength": 0.8
+        },
+        {
+          "type": "zoom",
+          "at": 4,
+          "seconds": 1.2,
+          "strength": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "file": "hit",
+          "at": 4,
+          "volume": 0.38
+        },
+        {
+          "file": "hit",
+          "at": 5,
+          "volume": 0.22
+        },
+        {
+          "file": "hit",
+          "at": 6,
+          "volume": 0.22
+        }
+      ]
+    },
+    {
+      "id": "file",
+      "seconds": 12,
+      "subtitles": [
+        {
+          "text": "MEET THE *MANTIS SHRIMP*",
+          "at": 0
+        },
+        {
+          "text": "SMALL BODY.",
+          "at": 4
+        },
+        {
+          "text": "*RIDICULOUS* STATS.",
+          "at": 8
+        }
+      ],
+      "panel": {
+        "heading": "ODDVERSE FILE 001",
+        "name": "MANTIS SHRIMP",
+        "y": 11,
+        "delay": 0,
+        "stats": [
+          {
+            "label": "SPEED",
+            "level": 10,
+            "text": "23 m/s"
+          },
+          {
+            "label": "POWER",
+            "level": 9
+          },
+          {
+            "label": "ARMOR",
+            "level": 9
+          },
+          {
+            "label": "MERCY",
+            "level": 0,
+            "text": "NONE"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "image": "bg-lab",
+          "fit": "cover",
+          "fadeIn": 0,
+          "motion": {
+            "from": {
+              "y": -24
+            },
+            "to": {
+              "y": 24
+            }
+          }
+        },
+        {
+          "image": "shrimp",
+          "frames": 4,
+          "frameFps": 4,
+          "fadeIn": 0,
+          "delay": 0,
+          "dance": 1,
+          "x": 50,
+          "y": 49,
+          "until": 7.666666666666667
+        },
+        {
+          "image": "shrimp-punch",
+          "frames": 6,
+          "frameFps": 6,
+          "frameStart": 7.666666666666667,
+          "delay": 7.666666666666667,
+          "fadeIn": 0,
+          "x": 50,
+          "y": 49
+        }
+      ],
+      "effects": [
+        {
+          "type": "shake",
+          "at": 8,
+          "seconds": 0.5,
+          "strength": 0.5
+        },
+        {
+          "type": "shake",
+          "at": 9,
+          "seconds": 0.5,
+          "strength": 0.5
+        },
+        {
+          "type": "shake",
+          "at": 10,
+          "seconds": 0.5,
+          "strength": 0.5
+        },
+        {
+          "type": "shake",
+          "at": 11,
+          "seconds": 0.5,
+          "strength": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "file": "select",
+          "at": 0,
+          "volume": 0.22
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "seconds": 8,
+      "subtitles": [
+        {
+          "text": "*50 MILES* AN HOUR.",
+          "at": 0
+        },
+        {
+          "text": "*UNDERWATER.*",
+          "at": 4
+        }
+      ],
+      "callouts": [
+        {
+          "value": "50 MPH",
+          "label": "23 METERS PER SECOND",
+          "y": 18,
+          "delay": 0,
+          "countUp": true
+        }
+      ],
+      "layers": [
+        {
+          "image": "bg-speed",
+          "fit": "cover",
+          "fadeIn": 0
+        },
+        {
+          "image": "shrimp",
+          "frames": 4,
+          "frameFps": 4,
+          "fadeIn": 0,
+          "delay": 0,
+          "dance": 1,
+          "x": 46,
+          "y": 45,
+          "until": 1.6666666666666667
+        },
+        {
+          "image": "shrimp-punch",
+          "frames": 6,
+          "frameFps": 6,
+          "frameStart": 1.6666666666666667,
+          "delay": 1.6666666666666667,
+          "fadeIn": 0,
+          "x": 46,
+          "y": 45
+        }
+      ],
+      "effects": [
+        {
+          "type": "shake",
+          "at": 2,
+          "seconds": 0.8,
+          "strength": 0.9
+        },
+        {
+          "type": "burst",
+          "at": 2,
+          "seconds": 1.6,
+          "color": "#7fe3ff",
+          "x": 92,
+          "y": 46,
+          "strength": 0.9
+        },
+        {
+          "type": "shake",
+          "at": 3,
+          "seconds": 0.8,
+          "strength": 0.9
+        },
+        {
+          "type": "burst",
+          "at": 3,
+          "seconds": 1.6,
+          "color": "#7fe3ff",
+          "x": 92,
+          "y": 46,
+          "strength": 0.9
+        },
+        {
+          "type": "shake",
+          "at": 4,
+          "seconds": 0.8,
+          "strength": 0.9
+        },
+        {
+          "type": "burst",
+          "at": 4,
+          "seconds": 1.6,
+          "color": "#7fe3ff",
+          "x": 92,
+          "y": 46,
+          "strength": 0.9
+        },
+        {
+          "type": "flash",
+          "at": 4,
+          "seconds": 0.7,
+          "color": "#7fe3ff",
+          "strength": 0.45
+        },
+        {
+          "type": "shake",
+          "at": 5,
+          "seconds": 0.8,
+          "strength": 0.9
+        },
+        {
+          "type": "burst",
+          "at": 5,
+          "seconds": 1.6,
+          "color": "#7fe3ff",
+          "x": 92,
+          "y": 46,
+          "strength": 0.9
+        },
+        {
+          "type": "shake",
+          "at": 6,
+          "seconds": 0.8,
+          "strength": 0.9
+        },
+        {
+          "type": "burst",
+          "at": 6,
+          "seconds": 1.6,
+          "color": "#7fe3ff",
+          "x": 92,
+          "y": 46,
+          "strength": 0.9
+        },
+        {
+          "type": "shake",
+          "at": 7,
+          "seconds": 0.8,
+          "strength": 0.9
+        },
+        {
+          "type": "burst",
+          "at": 7,
+          "seconds": 1.6,
+          "color": "#7fe3ff",
+          "x": 92,
+          "y": 46,
+          "strength": 0.9
+        }
+      ],
+      "sfx": [
+        {
+          "file": "hit",
+          "at": 2,
+          "volume": 0.21
+        },
+        {
+          "file": "hit",
+          "at": 3,
+          "volume": 0.21
+        },
+        {
+          "file": "hit",
+          "at": 4,
+          "volume": 0.21
+        },
+        {
+          "file": "hit",
+          "at": 5,
+          "volume": 0.21
+        },
+        {
+          "file": "hit",
+          "at": 6,
+          "volume": 0.21
+        },
+        {
+          "file": "hit",
+          "at": 7,
+          "volume": 0.21
+        }
+      ]
+    },
+    {
+      "id": "spring",
+      "seconds": 16,
+      "subtitles": [
+        {
+          "text": "HOW? A *SPRING.*",
+          "at": 0
+        },
+        {
+          "text": "MUSCLE PULLS.",
+          "at": 4
+        },
+        {
+          "text": "SADDLE *BENDS.*",
+          "at": 8
+        },
+        {
+          "text": "LATCH *HOLDS...*",
+          "at": 12
+        }
+      ],
+      "layers": [
+        {
+          "image": "bg-lab",
+          "fit": "cover",
+          "fadeIn": 0,
+          "motion": {
+            "from": {
+              "y": -24
+            },
+            "to": {
+              "y": 24
+            }
+          }
+        },
+        {
+          "image": "arm",
+          "x": 50,
+          "y": 41,
+          "width": 1000,
+          "frames": 5,
+          "frameFps": 0.5,
+          "frameStart": 4,
+          "loop": false,
+          "fadeIn": 0,
+          "pulse": 0
+        }
+      ],
+      "labels": [
+        {
+          "text": "MUSCLE",
+          "x": 22,
+          "y": 24,
+          "toX": 30,
+          "toY": 39,
+          "delay": 4
+        },
+        {
+          "text": "SADDLE",
+          "x": 52,
+          "y": 20,
+          "toX": 48,
+          "toY": 33,
+          "delay": 8,
+          "accent": true
+        },
+        {
+          "text": "LATCH",
+          "x": 82,
+          "y": 24,
+          "toX": 59.5,
+          "toY": 41,
+          "delay": 12
+        }
+      ],
+      "effects": [
+        {
+          "type": "shake",
+          "at": 12,
+          "seconds": 1,
+          "strength": 0.24
+        },
+        {
+          "type": "shake",
+          "at": 13,
+          "seconds": 1,
+          "strength": 0.36
+        },
+        {
+          "type": "shake",
+          "at": 14,
+          "seconds": 1,
+          "strength": 0.48
+        },
+        {
+          "type": "shake",
+          "at": 15,
+          "seconds": 1,
+          "strength": 0.6
+        }
+      ],
+      "sfx": [
+        {
+          "file": "select",
+          "at": 4,
+          "volume": 0.26
+        },
+        {
+          "file": "select",
+          "at": 8,
+          "volume": 0.26
+        },
+        {
+          "file": "select",
+          "at": 12,
+          "volume": 0.26
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "seconds": 8,
+      "subtitles": [
+        {
+          "text": "*RELEASE!*",
+          "at": 0
+        },
+        {
+          "text": "ALL AT ONCE.",
+          "at": 4
+        }
+      ],
+      "layers": [
+        {
+          "image": "bg-speed",
+          "fit": "cover",
+          "fadeIn": 0
+        },
+        {
+          "image": "arm-fire",
+          "x": 50,
+          "y": 41,
+          "width": 1000,
+          "frames": 2,
+          "frameStart": -9,
+          "loop": false,
+          "fadeIn": 0,
+          "until": 2
+        },
+        {
+          "image": "arm",
+          "x": 50,
+          "y": 41,
+          "width": 1000,
+          "frames": 5,
+          "frameStart": -9,
+          "loop": false,
+          "fadeIn": 0,
+          "delay": 1.5,
+          "until": 2
+        },
+        {
+          "image": "arm-fire",
+          "x": 50,
+          "y": 41,
+          "width": 1000,
+          "frames": 2,
+          "frameStart": -9,
+          "loop": false,
+          "fadeIn": 0,
+          "delay": 2,
+          "until": 3.5
+        },
+        {
+          "image": "arm",
+          "x": 50,
+          "y": 41,
+          "width": 1000,
+          "frames": 5,
+          "frameStart": -9,
+          "loop": false,
+          "fadeIn": 0,
+          "delay": 3.5,
+          "until": 4
+        },
+        {
+          "image": "arm-fire",
+          "x": 50,
+          "y": 41,
+          "width": 1000,
+          "frames": 2,
+          "frameStart": -9,
+          "loop": false,
+          "fadeIn": 0,
+          "delay": 4,
+          "until": 5.5
+        },
+        {
+          "image": "arm",
+          "x": 50,
+          "y": 41,
+          "width": 1000,
+          "frames": 5,
+          "frameStart": -9,
+          "loop": false,
+          "fadeIn": 0,
+          "delay": 5.5,
+          "until": 6
+        },
+        {
+          "image": "arm-fire",
+          "x": 50,
+          "y": 41,
+          "width": 1000,
+          "frames": 2,
+          "frameStart": -9,
+          "loop": false,
+          "fadeIn": 0,
+          "delay": 6,
+          "until": 7.5
+        }
+      ],
+      "effects": [
+        {
+          "type": "shake",
+          "at": 0,
+          "seconds": 0.8,
+          "strength": 1.8
+        },
+        {
+          "type": "burst",
+          "at": 0,
+          "seconds": 1.6,
+          "color": "#ff9a3d",
+          "x": 90,
+          "y": 42,
+          "strength": 1.8
+        },
+        {
+          "type": "flash",
+          "at": 0,
+          "seconds": 0.7,
+          "color": "#ffffff",
+          "strength": 1
+        },
+        {
+          "type": "zoom",
+          "at": 0,
+          "seconds": 1.5,
+          "strength": 1.4
+        },
+        {
+          "type": "shake",
+          "at": 2,
+          "seconds": 0.8,
+          "strength": 1
+        },
+        {
+          "type": "burst",
+          "at": 2,
+          "seconds": 1.6,
+          "color": "#ff9a3d",
+          "x": 90,
+          "y": 42,
+          "strength": 1
+        },
+        {
+          "type": "shake",
+          "at": 4,
+          "seconds": 0.8,
+          "strength": 1.2
+        },
+        {
+          "type": "burst",
+          "at": 4,
+          "seconds": 1.6,
+          "color": "#ff9a3d",
+          "x": 90,
+          "y": 42,
+          "strength": 1.2
+        },
+        {
+          "type": "flash",
+          "at": 4,
+          "seconds": 0.7,
+          "color": "#ff9a3d",
+          "strength": 0.5
+        },
+        {
+          "type": "shake",
+          "at": 6,
+          "seconds": 0.8,
+          "strength": 1
+        },
+        {
+          "type": "burst",
+          "at": 6,
+          "seconds": 1.6,
+          "color": "#ff9a3d",
+          "x": 90,
+          "y": 42,
+          "strength": 1
+        }
+      ],
+      "sfx": [
+        {
+          "file": "explode",
+          "at": 0,
+          "volume": 0.45
+        },
+        {
+          "file": "hit",
+          "at": 2,
+          "volume": 0.26
+        },
+        {
+          "file": "hit",
+          "at": 4,
+          "volume": 0.26
+        },
+        {
+          "file": "hit",
+          "at": 6,
+          "volume": 0.26
+        }
+      ]
+    },
+    {
+      "id": "bubbles",
+      "seconds": 12,
+      "subtitles": [
+        {
+          "text": "SO FAST,",
+          "at": 0
+        },
+        {
+          "text": "WATER BECOMES *VAPOR.*",
+          "at": 2
+        },
+        {
+          "text": "BUBBLES COLLAPSE.",
+          "at": 6
+        },
+        {
+          "text": "*HIT* *AGAIN!*",
+          "at": 8
+        }
+      ],
+      "layers": [
+        {
+          "image": "bg-reef",
+          "fit": "cover",
+          "fadeIn": 0
+        },
+        {
+          "image": "snail",
+          "x": 70,
+          "y": 45,
+          "width": 540,
+          "fadeIn": 0,
+          "until": 8,
+          "dance": 0.6
+        },
+        {
+          "image": "snail-broken",
+          "x": 70,
+          "y": 45,
+          "width": 540,
+          "frames": 2,
+          "frameFps": 1,
+          "frameStart": 8,
+          "loop": false,
+          "delay": 8,
+          "fadeIn": 0,
+          "dance": 0.8
+        },
+        {
+          "image": "bubble",
+          "x": 30,
+          "y": 39,
+          "width": 432,
+          "frames": 8,
+          "frameFps": 1,
+          "frameStart": 2,
+          "loop": false,
+          "delay": 2,
+          "fadeIn": 0,
+          "until": 8.4
+        },
+        {
+          "image": "bubble",
+          "x": 40,
+          "y": 49,
+          "width": 288,
+          "frames": 8,
+          "frameFps": 1,
+          "frameStart": 2,
+          "loop": false,
+          "delay": 2.5,
+          "fadeIn": 0,
+          "until": 8.4
+        },
+        {
+          "image": "bubble",
+          "x": 21,
+          "y": 49,
+          "width": 288,
+          "frames": 8,
+          "frameFps": 1,
+          "frameStart": 2,
+          "loop": false,
+          "delay": 3,
+          "fadeIn": 0,
+          "until": 8.4
+        }
+      ],
+      "effects": [
+        {
+          "type": "shake",
+          "at": 8,
+          "seconds": 0.8,
+          "strength": 1.7
+        },
+        {
+          "type": "burst",
+          "at": 8,
+          "seconds": 1.6,
+          "color": "#7fe3ff",
+          "x": 42,
+          "y": 45,
+          "strength": 1.7
+        },
+        {
+          "type": "flash",
+          "at": 8,
+          "seconds": 0.7,
+          "color": "#ffffff",
+          "strength": 0.9
+        },
+        {
+          "type": "shake",
+          "at": 10,
+          "seconds": 0.8,
+          "strength": 0.8
+        },
+        {
+          "type": "burst",
+          "at": 10,
+          "seconds": 1.6,
+          "color": "#7fe3ff",
+          "x": 60,
+          "y": 42,
+          "strength": 0.8
+        }
+      ],
+      "sfx": [
+        {
+          "file": "bubble",
+          "at": 2,
+          "volume": 0.26
+        },
+        {
+          "file": "explode",
+          "at": 8,
+          "volume": 0.38
+        }
+      ]
+    },
+    {
+      "id": "armor",
+      "seconds": 8,
+      "subtitles": [
+        {
+          "text": "CLUB: *INTACT.*",
+          "at": 0
+        },
+        {
+          "text": "TWISTED LAYERS",
+          "at": 2
+        },
+        {
+          "text": "BEND THE CRACK.",
+          "at": 4
+        }
+      ],
+      "layers": [
+        {
+          "image": "bg-lab",
+          "fit": "cover",
+          "fadeIn": 0,
+          "motion": {
+            "from": {
+              "y": -24
+            },
+            "to": {
+              "y": 24
+            }
+          }
+        },
+        {
+          "image": "club-core",
+          "x": 50,
+          "y": 40,
+          "fadeIn": 0,
+          "dance": 0.35
+        },
+        {
+          "image": "crack",
+          "x": 50,
+          "y": 40,
+          "frames": 6,
+          "frameFps": 2,
+          "frameStart": 4,
+          "loop": false,
+          "delay": 4,
+          "fadeIn": 0,
+          "dance": 0.35
+        }
+      ],
+      "labels": [
+        {
+          "text": "TWISTED LAYERS",
+          "x": 50,
+          "y": 18.5,
+          "toX": 46,
+          "toY": 32,
+          "delay": 2
+        },
+        {
+          "text": "CRACK",
+          "x": 80,
+          "y": 59,
+          "toX": 67,
+          "toY": 46,
+          "delay": 6,
+          "accent": true
+        }
+      ],
+      "effects": [
+        {
+          "type": "shake",
+          "at": 4,
+          "seconds": 1,
+          "strength": 0.8
+        }
+      ],
+      "sfx": [
+        {
+          "file": "crack",
+          "at": 4,
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "seconds": 8,
+      "title": "NEW MOVE\n?????",
+      "subtitles": [
+        {
+          "text": "NAME THIS *MOVE.*",
+          "at": 0
+        },
+        {
+          "text": "COMMENT *NOW!*",
+          "at": 4
+        }
+      ],
+      "layers": [
+        {
+          "image": "bg-reef",
+          "fit": "cover",
+          "fadeIn": 0
+        },
+        {
+          "image": "shrimp-punch",
+          "frames": 6,
+          "frameFps": 6,
+          "frameStart": -0.3333333333333333,
+          "delay": 0,
+          "fadeIn": 0,
+          "x": 46,
+          "y": 46,
+          "until": 6.666666666666667
+        },
+        {
+          "image": "shrimp",
+          "frames": 4,
+          "frameFps": 4,
+          "fadeIn": 0,
+          "delay": 6.666666666666667,
+          "dance": 1,
+          "x": 46,
+          "y": 46
+        }
+      ],
+      "effects": [
+        {
+          "type": "shake",
+          "at": 0,
+          "seconds": 0.8,
+          "strength": 1
+        },
+        {
+          "type": "burst",
+          "at": 0,
+          "seconds": 1.6,
+          "color": "#ff9a3d",
+          "x": 92,
+          "y": 47,
+          "strength": 1
+        },
+        {
+          "type": "flash",
+          "at": 0,
+          "seconds": 0.7,
+          "color": "#ffffff",
+          "strength": 0.8
+        },
+        {
+          "type": "shake",
+          "at": 1,
+          "seconds": 0.8,
+          "strength": 0.7
+        },
+        {
+          "type": "burst",
+          "at": 1,
+          "seconds": 1.6,
+          "color": "#ff9a3d",
+          "x": 92,
+          "y": 47,
+          "strength": 0.7
+        },
+        {
+          "type": "shake",
+          "at": 2,
+          "seconds": 0.8,
+          "strength": 1
+        },
+        {
+          "type": "burst",
+          "at": 2,
+          "seconds": 1.6,
+          "color": "#ff9a3d",
+          "x": 92,
+          "y": 47,
+          "strength": 1
+        },
+        {
+          "type": "shake",
+          "at": 3,
+          "seconds": 0.8,
+          "strength": 0.7
+        },
+        {
+          "type": "burst",
+          "at": 3,
+          "seconds": 1.6,
+          "color": "#ff9a3d",
+          "x": 92,
+          "y": 47,
+          "strength": 0.7
+        },
+        {
+          "type": "shake",
+          "at": 4,
+          "seconds": 0.8,
+          "strength": 1
+        },
+        {
+          "type": "burst",
+          "at": 4,
+          "seconds": 1.6,
+          "color": "#ff9a3d",
+          "x": 92,
+          "y": 47,
+          "strength": 1
+        },
+        {
+          "type": "shake",
+          "at": 5,
+          "seconds": 0.8,
+          "strength": 0.7
+        },
+        {
+          "type": "burst",
+          "at": 5,
+          "seconds": 1.6,
+          "color": "#ff9a3d",
+          "x": 92,
+          "y": 47,
+          "strength": 0.7
+        },
+        {
+          "type": "shake",
+          "at": 6,
+          "seconds": 0.8,
+          "strength": 1
+        },
+        {
+          "type": "burst",
+          "at": 6,
+          "seconds": 1.6,
+          "color": "#ff9a3d",
+          "x": 92,
+          "y": 47,
+          "strength": 1
+        }
+      ],
+      "sfx": [
+        {
+          "file": "hit",
+          "at": 0,
+          "volume": 0.21
+        },
+        {
+          "file": "hit",
+          "at": 1,
+          "volume": 0.21
+        },
+        {
+          "file": "hit",
+          "at": 2,
+          "volume": 0.21
+        },
+        {
+          "file": "hit",
+          "at": 3,
+          "volume": 0.21
+        },
+        {
+          "file": "hit",
+          "at": 4,
+          "volume": 0.21
+        },
+        {
+          "file": "hit",
+          "at": 5,
+          "volume": 0.21
+        },
+        {
+          "file": "hit",
+          "at": 6,
+          "volume": 0.21
+        }
+      ]
+    }
+  ]
+}

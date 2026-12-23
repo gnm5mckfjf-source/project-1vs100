@@ -1,3 +1,4 @@
+import { useAudioData, visualizeAudio } from "@remotion/media-utils";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   cancelRender,
@@ -18,7 +19,15 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 // 市松状に少しずつ切り替えるための順番表
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
+/** 拍の頭で1、次の拍までに0へ戻る */
+export const beatPulse = (beat: number) => Math.exp(-5 * (beat - Math.floor(beat + 1e-6)));
+
+type Beat = { position: number; strength: number; bars: number[] };
 type Images = Map<string, HTMLImageElement>;
+
+// BGMがないときに渡す、ごく短い無音のWAV
+const SILENCE =
+  "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";
 
 const loadImage = (src: string) =>
   new Promise<HTMLImageElement>((resolve, reject) => {
@@ -42,6 +51,7 @@ const drawLayer = (
   t: number,
   scene: LoadedScene,
   seed: string,
+  beat: Beat | null,
 ) => {
   if (t < layer.delay || (layer.until !== undefined && t >= layer.until)) return;
   const img = layer.src ? images.get(layer.src) : undefined;
@@ -71,12 +81,10 @@ const drawLayer = (
   const floatX = Math.sin(t * 0.9 + phase) * 3 * layer.float;
   const floatY = Math.sin(t * 2.2 + phase) * 5 * layer.float;
 
-  const fade = interpolate(
-    t,
-    [layer.delay, layer.delay + Math.max(layer.fadeIn, 0.001)],
-    [0, 1],
-    clamp,
-  );
+  const fade =
+    layer.fadeIn === 0
+      ? 1
+      : interpolate(t, [layer.delay, layer.delay + layer.fadeIn], [0, 1], clamp);
   const out = layer.fadeOut
     ? interpolate(t, [scene.duration - layer.fadeOut, scene.duration], [1, 0], clamp)
     : 1;
@@ -89,6 +97,16 @@ const drawLayer = (
     Math.round(y + mix("y") / DOT + floatY),
   );
   ctx.rotate(((layer.rotate + mix("rotate")) * Math.PI) / 180);
+  if (beat && layer.dance) {
+    // 拍の頭で縮んで着地し、裏拍で跳び上がる。1拍ごとに左右へ傾く
+    const phase = beat.position - Math.floor(beat.position + 1e-6);
+    const hop = Math.sin(Math.PI * Math.max(0, phase)) * 9 * layer.dance;
+    const squash = beatPulse(beat.position) * 0.13 * layer.dance;
+    const side = Math.floor(beat.position + 1e-6) % 2 ? 1 : -1;
+    ctx.translate(0, Math.round((fh * scale * squash) / 2 - hop));
+    ctx.rotate((side * 3 * layer.dance * Math.PI) / 180);
+    ctx.scale(1 + squash * 0.7, 1 - squash);
+  }
   if (layer.flip) ctx.scale(-1, 1);
   const w = Math.round(fw * scale);
   const h = Math.round(fh * scale);
@@ -103,9 +121,11 @@ const drawScene = (
   t: number,
   background: string,
   particle: string,
+  accent: string,
+  beat: Beat | null,
 ) => {
   let shake = 0;
-  let zoom = 1;
+  let zoom = beat ? 1 + beatPulse(beat.position) * 0.045 * beat.strength : 1;
   for (const e of scene.effects) {
     const p = (t - e.at) / e.seconds;
     if (p < 0 || p >= 1) continue;
@@ -128,9 +148,12 @@ const drawScene = (
     Math.round(H * 0.42 * (1 - zoom)) + jolt("y"),
   );
   scene.layers.forEach((l, i) => {
-    drawLayer(ctx, l, images, t, scene, `${scene.id}-${i}`);
+    drawLayer(ctx, l, images, t, scene, `${scene.id}-${i}`, beat);
     // 漂う光の粒は背景のすぐ手前に置く
-    if (i === 0) drawPlankton(ctx, t, particle);
+    if (i === 0) {
+      if (beat) drawEqualizer(ctx, beat.bars, particle, accent);
+      drawPlankton(ctx, t, particle);
+    }
   });
 
   for (const [i, e] of scene.effects.entries()) {
@@ -164,6 +187,26 @@ const drawScene = (
   }
 };
 
+// 曲の音の高さごとの強さを、積み上げたブロックで見せる
+const drawEqualizer = (
+  ctx: CanvasRenderingContext2D,
+  bars: number[],
+  color: string,
+  accent: string,
+) => {
+  const width = W / bars.length;
+  ctx.save();
+  bars.forEach((v, i) => {
+    const blocks = Math.round(v * 20);
+    for (let k = 0; k < blocks; k++) {
+      ctx.globalAlpha = 0.3 + (k / 20) * 0.6;
+      ctx.fillStyle = k >= 12 ? accent : color;
+      ctx.fillRect(Math.round(i * width) + 1, H - 6 - k * 6, Math.floor(width) - 2, 4);
+    }
+  });
+  ctx.restore();
+};
+
 const drawPlankton = (ctx: CanvasRenderingContext2D, t: number, color: string) => {
   ctx.save();
   ctx.fillStyle = color;
@@ -193,6 +236,7 @@ export const PixelStage: React.FC<{ loaded: LoadedVideo }> = ({ loaded }) => {
     ],
     [scenes],
   );
+  const audio = useAudioData(loaded.bgmSrc ?? SILENCE);
   const buffers = useMemo(() => [newCanvas(), newCanvas()], []);
 
   useLayoutEffect(() => {
@@ -216,14 +260,37 @@ export const PixelStage: React.FC<{ loaded: LoadedVideo }> = ({ loaded }) => {
   useLayoutEffect(() => {
     const ctx = canvas.current?.getContext("2d");
     if (!ctx || !images) return;
-    const t = frame / fps;
+    // わずかに足すのは、計算の誤差で拍ちょうどの演出が1コマ遅れるのを防ぐため
+    const t = frame / fps + (video.beat ? 1e-4 : 0);
+    let beat: Beat | null = null;
+    if (video.beat) {
+      let bars: number[] = [];
+      if (video.beat.equalizer && audio && loaded.bgmSrc) {
+        const at = (t + video.beat.musicStart) % audio.durationInSeconds;
+        const spectrum = visualizeAudio({
+          audioData: audio,
+          frame: Math.floor(at * fps),
+          fps,
+          numberOfSamples: 512,
+          optimizeFor: "speed",
+        });
+        // 低音ほど細かく、高音ほどまとめて18本にする
+        bars = new Array(18).fill(0).map((_, i) => {
+          const from = Math.floor(2 ** (i / 2.25)) - 1;
+          const to = Math.max(from + 1, Math.floor(2 ** ((i + 1) / 2.25)) - 1);
+          const peak = Math.max(...spectrum.slice(from, to));
+          return Math.min(1, Math.sqrt(peak) * (1.3 + i * 0.14));
+        });
+      }
+      beat = { position: (t * video.beat.bpm) / 60, strength: video.beat.strength, bars };
+    }
     let index = 0;
     scenes.forEach((s, i) => {
       if (frame >= Math.round(s.from * fps)) index = i;
     });
-    const { background, primary } = video.colors;
+    const { background, primary, accent } = video.colors;
     const draw = (target: CanvasRenderingContext2D, i: number) =>
-      drawScene(target, scenes[i], images, t - scenes[i].from, background, primary);
+      drawScene(target, scenes[i], images, t - scenes[i].from, background, primary, accent, beat);
 
     const [a, b] = buffers;
     draw(a, index);
@@ -236,7 +303,9 @@ export const PixelStage: React.FC<{ loaded: LoadedVideo }> = ({ loaded }) => {
       const prev = b.getImageData(0, 0, W, H);
       const to = new Uint32Array(next.data.buffer);
       const old = new Uint32Array(prev.data.buffer);
-      const level = (since / cross) * 16;
+      // ビート版では、拍の頭のコマから次の場面を見せ始める
+      const lead = video.beat ? 2 / fps : 0;
+      const level = ((since + lead) / (cross + lead)) * 16;
       for (let y = 0; y < H; y++) {
         for (let x = 0; x < W; x++) {
           // 2ドット単位にして、切り替わりの粒を見えやすくする
@@ -248,7 +317,7 @@ export const PixelStage: React.FC<{ loaded: LoadedVideo }> = ({ loaded }) => {
       a.putImageData(next, 0, 0);
     }
     ctx.drawImage(a.canvas, 0, 0);
-  }, [images, frame, fps, scenes, video, buffers]);
+  }, [images, frame, fps, scenes, video, buffers, audio, loaded.bgmSrc]);
 
   return (
     <canvas

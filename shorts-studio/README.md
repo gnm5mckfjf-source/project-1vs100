@@ -1,7 +1,7 @@
 # Shorts Studio
 
 素材と音声を入れ替えるだけで、縦型ショート動画（1080×1920）を作れる Remotion プロジェクトです。
-「巨大イカ」の日本語音声版（giant-squid）と、海外向けの英語版（giant-squid-en）のほか、「不老不死のクラゲ」（immortal-jellyfish）、ドット絵スタイルの「モンハナシャコ」（mantis-shrimp）が入っています。
+「巨大イカ」の日本語音声版（giant-squid）と、海外向けの英語版（giant-squid-en）のほか、「不老不死のクラゲ」（immortal-jellyfish）、ドット絵スタイルの「モンハナシャコ」（声ありの mantis-shrimp と、声なしの mantis-shrimp-beat）が入っています。
 
 ## 1. 準備（最初の1回だけ）
 
@@ -185,6 +185,20 @@ npm run new blue-whale
 - `panel`: 図鑑のステータス画面。`level` は0〜10の演出用ゲージ
 - `labels`: 仕組みを指し示す引き出し線。`x` `y` が文字、`toX` `toY` が指す場所（%）
 - `effects`: `shake`（揺れ） `flash`（光） `burst`（ドット粒子） `zoom`（寄り）。光に敏感な人のため、`flash` は1秒に3回までにしてください
+
+### 声なし・ビート同期（pixel スタイル用）
+
+見本は `public/videos/mantis-shrimp-beat/` です。`video.json` に次の設定を足すと、場面の中の時間（`seconds` `at` `delay` など）が**秒ではなく拍**になります。
+
+```json
+"beat": { "bpm": 150, "musicStart": 0, "strength": 1.2 }
+```
+
+- 曲を替えるときは `audio/` の `bgm` を入れ替え、`bpm` と `musicStart`（曲の何秒目を1拍目にするか）を直します。演出はすべて新しい拍に合います。途中でテンポが変わる曲には対応していません。
+- 30fps では 150BPM や 120BPM など、1拍がちょうど整数コマになる曲が最もきれいに合います。
+- `layers` に `"dance": 1` と書くと、拍に合わせて跳ねます。
+- 字幕は半拍ごとに1語ずつ出ます。1つの字幕は2〜4語が目安です。
+- 盛り上がりの位置は曲ごとに違うので、場面の長さ（拍数）を曲の展開に合わせてください。
 
 ## 6. 公開前に確認すること
 

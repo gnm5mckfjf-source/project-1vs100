@@ -2,6 +2,7 @@ import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { countTo } from "../components/Callout";
 import { highlight } from "../components/Subtitles";
 import { PIXEL_BODY, PIXEL_HUD } from "../lib/fonts";
+import { beatPulse } from "./PixelStage";
 import type { LoadedScene, LoadedVideo, Video } from "../lib/load";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -31,8 +32,9 @@ const outline = "4px 0 #05030f, -4px 0 #05030f, 0 4px #05030f, 0 -4px #05030f, 4
 export const PixelHud: React.FC<{ loaded: LoadedVideo }> = ({ loaded }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const time = frame / fps;
+  const time = frame / fps + (loaded.video.beat ? 1e-4 : 0);
   const { colors, credit } = loaded.video;
+  const bpm = loaded.video.beat?.bpm;
   const scene = loaded.scenes.reduce((a, s) => (frame >= Math.round(s.from * fps) ? s : a));
   const t = time - scene.from;
   const last = scene === loaded.scenes[loaded.scenes.length - 1];
@@ -88,10 +90,14 @@ export const PixelHud: React.FC<{ loaded: LoadedVideo }> = ({ loaded }) => {
               </div>
             );
           })}
-          <Panel scene={scene} t={t} colors={colors} />
+          <Panel scene={scene} t={t} colors={colors} beat={bpm ? 60 / bpm : null} />
         </>
       ) : null}
-      <Dialogue scene={scene} t={t} colors={colors} />
+      {bpm ? (
+        <BeatCaption scene={scene} t={t} beat={60 / bpm} pulse={beatPulse((time * bpm) / 60)} colors={colors} />
+      ) : (
+        <Dialogue scene={scene} t={t} colors={colors} />
+      )}
       {last && credit ? (
         <div
           style={{
@@ -111,11 +117,12 @@ export const PixelHud: React.FC<{ loaded: LoadedVideo }> = ({ loaded }) => {
   );
 };
 
-const Panel: React.FC<{ scene: LoadedScene; t: number; colors: Colors }> = ({
-  scene,
-  t,
-  colors,
-}) => {
+const Panel: React.FC<{
+  scene: LoadedScene;
+  t: number;
+  colors: Colors;
+  beat: number | null;
+}> = ({ scene, t, colors, beat }) => {
   const { panel } = scene;
   const u = t - (panel?.delay ?? 0);
   if (!panel || u < 0) return null;
@@ -148,8 +155,9 @@ const Panel: React.FC<{ scene: LoadedScene; t: number; colors: Colors }> = ({
         {panel.name}
       </div>
       {panel.stats.map((s, i) => {
-        const shown = t - panel.delay - 0.5 - i * 0.35;
-        const filled = Math.max(0, Math.min(s.level, Math.floor(shown / 0.045)));
+        // ビート版では1拍に1項目ずつ出す
+        const shown = u - (beat ? (i + 1) * beat : 0.5 + i * 0.35) + 1e-6;
+        const filled = Math.max(0, Math.min(s.level, Math.floor(shown / (beat ? 0.03 : 0.045))));
         return (
           <div
             key={s.label}
@@ -236,6 +244,66 @@ const Labels: React.FC<{ scene: LoadedScene; t: number; colors: Colors }> = ({
         </div>
       ))}
     </>
+  );
+};
+
+// 声なしのビート版の字幕。半拍ごとに1語ずつ飛び出し、拍に合わせて弾む
+const BeatCaption: React.FC<{
+  scene: LoadedScene;
+  t: number;
+  beat: number;
+  pulse: number;
+  colors: Colors;
+}> = ({ scene, t, beat, pulse, colors }) => {
+  const current = scene.subtitles.find((s) => t >= s.from - 1e-6 && t < s.to - 1e-6);
+  if (!current) return null;
+  let accent = false;
+  const words = current.text.split(/\s+/).map((raw) => {
+    const starts = raw.startsWith("*");
+    if (starts) accent = true;
+    const word = { text: raw.replaceAll("*", ""), accent };
+    if (raw.replace(/[.,!?]+$/, "").endsWith("*") && (!starts || raw.length > 1)) accent = false;
+    return word;
+  });
+  const u = t - current.from;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 1216,
+        left: 60,
+        right: 60,
+        height: 320,
+        display: "flex",
+        flexWrap: "wrap",
+        alignContent: "center",
+        justifyContent: "center",
+        gap: "12px 44px",
+        transform: `scale(${1 + 0.09 * pulse})`,
+        fontFamily: PIXEL_HUD,
+        fontSize: 72,
+        lineHeight: "88px",
+        textShadow: outline,
+      }}
+    >
+      {words.map((w, i) => {
+        const age = u - (i * beat) / 2 + 1e-6;
+        const pop = age < 0.035 ? 1.3 : age < 0.07 ? 1.12 : 1;
+        return (
+          <span
+            key={i}
+            style={{
+              color: w.accent ? colors.accent : colors.text,
+              visibility: age < 0 ? "hidden" : "visible",
+              display: "inline-block",
+              transform: `scale(${pop})`,
+            }}
+          >
+            {w.text}
+          </span>
+        );
+      })}
+    </div>
   );
 };
 

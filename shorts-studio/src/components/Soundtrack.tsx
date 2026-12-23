@@ -24,6 +24,8 @@ export const Soundtrack: React.FC<{ loaded: LoadedVideo }> = ({ loaded }) => {
     );
     const level =
       video.bgm.volume + (video.bgm.volumeWhileVoice - video.bgm.volume) * talking;
+    // ビート同期の動画は1拍目から鳴らし、最後の音まで残す
+    if (video.beat) return level * interpolate(t, [totalSeconds - 0.25, totalSeconds], [1, 0], clamp);
     const fadeIn = interpolate(t, [0, 0.8], [0, 1], clamp);
     const fadeOut = interpolate(t, [totalSeconds - 1.5, totalSeconds], [1, 0], clamp);
     return level * fadeIn * fadeOut;
@@ -34,6 +36,7 @@ export const Soundtrack: React.FC<{ loaded: LoadedVideo }> = ({ loaded }) => {
       {bgmSrc ? (
         <Audio
           src={bgmSrc}
+          trimBefore={video.beat?.musicStart ? Math.round(video.beat.musicStart * fps) : undefined}
           loop
           loopVolumeCurveBehavior="extend"
           volume={bgmVolume}
