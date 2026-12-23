@@ -1,7 +1,7 @@
 # Shorts Studio
 
 素材と音声を入れ替えるだけで、縦型ショート動画（1080×1920）を作れる Remotion プロジェクトです。
-「巨大イカ」の日本語音声版（giant-squid）と、海外向けの英語版（giant-squid-en）が入っています。
+「巨大イカ」の日本語音声版（giant-squid）と、海外向けの英語版（giant-squid-en）のほか、「不老不死のクラゲ」（immortal-jellyfish）、ドット絵スタイルの「モンハナシャコ」（mantis-shrimp）が入っています。
 
 ## 1. 準備（最初の1回だけ）
 
@@ -99,12 +99,12 @@ npm run new blue-whale
 4. `npm run studio` で確認
 5. `npm run render blue-whale`
 
-### 英語版（giant-squid-en）について
+### 英語の動画について
 
-海外向けの `giant-squid-en` は、英語の音声AI「Kokoro」（af_heart の声）で作った WAV を使っています。
+`giant-squid-en`、`immortal-jellyfish`、`mantis-shrimp` は、英語の音声AI「Kokoro」（af_heart の声）で作った WAV を使っています。
 
 - VOICEVOX は日本語用なので、英語の原稿に `npm run voice` は使わないでください。
-- 声を替えるときは、好きな英語の音声AIで `video.json` の `narration` を場面ごとに読み上げ、`01.wav`〜`08.wav` として `voice/` に入れます。
+- 声を替えるときは、好きな英語の音声AIで `video.json` の `narration` を場面ごとに読み上げ、`01.wav` から順に `voice/` に入れます。
 - 一部の字幕は `at` で時刻を固定しています。声を替えてずれたら、`at` の秒数を直してください。
 
 ## 5. video.json の書き方
@@ -154,6 +154,37 @@ npm run new blue-whale
 | `colors` | `background` `glow` `text` `primary`（水色） `accent`（オレンジ） |
 | `depthMeter` | `false` で左の深度計を消す（深海以外の動画向け） |
 | `credit` | 最後の場面に出すクレジット |
+
+### 16bitドット絵スタイル（ODDVERSE）
+
+`video.json` の一番上に `"style": "pixel"` と書くと、ドット絵の動画になります。見本は `public/videos/mantis-shrimp/` です。書かなければ、これまでどおりのなめらかなスタイルです。
+
+- 画面は 270×480 ドットで描き、4倍に拡大します。画像は**小さいドット絵の PNG**（キャラクターは幅200ドット前後、背景は 320×540）を用意してください。`width` を省略すると、原寸の4倍で表示します。
+- 字幕はゲームの会話ウィンドウ風になります。1つの字幕は40文字くらいまでが目安です。
+- `wave` `blur` `depthMeter` は、このスタイルでは使われません。
+
+`layers` に足せる項目:
+
+| 項目 | 意味 |
+| --- | --- |
+| `frames` | コマの数。横一列に同じ幅で並べた画像を使う |
+| `frameFps` `frameStart` `loop` | コマ送りの速さ、始める時刻、繰り返すか |
+| `until` | この秒数で消す（別のポーズに切り替えるとき） |
+
+場面に足せる項目:
+
+```json
+"panel": {
+  "heading": "ODDVERSE FILE 001", "name": "MANTIS SHRIMP",
+  "stats": [{ "label": "SPEED", "level": 10, "text": "23 m/s" }]
+},
+"labels": [{ "text": "MUSCLE", "x": 22, "y": 24, "toX": 30, "toY": 39, "delay": 1.6 }],
+"effects": [{ "type": "shake", "at": 1.0, "seconds": 0.7, "strength": 1.4 }]
+```
+
+- `panel`: 図鑑のステータス画面。`level` は0〜10の演出用ゲージ
+- `labels`: 仕組みを指し示す引き出し線。`x` `y` が文字、`toX` `toY` が指す場所（%）
+- `effects`: `shake`（揺れ） `flash`（光） `burst`（ドット粒子） `zoom`（寄り）。光に敏感な人のため、`flash` は1秒に3回までにしてください
 
 ## 6. 公開前に確認すること
 

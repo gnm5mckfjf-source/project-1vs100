@@ -5,7 +5,7 @@ import type { SceneData, Video } from "../lib/load";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 /** "13 m" の数字部分だけを 0 から数え上げる */
-const countTo = (value: string, p: number) =>
+export const countTo = (value: string, p: number) =>
   value.replace(/\d+(\.\d+)?/, (n) => {
     const decimals = n.split(".")[1]?.length ?? 0;
     return (Number(n) * p).toFixed(decimals);

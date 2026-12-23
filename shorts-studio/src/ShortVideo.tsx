@@ -6,6 +6,7 @@ import { Scene } from "./components/Scene";
 import { Soundtrack } from "./components/Soundtrack";
 import { Subtitles } from "./components/Subtitles";
 import type { LoadedVideo } from "./lib/load";
+import { PixelVideo } from "./pixel/PixelVideo";
 
 export type ShortVideoProps = {
   videoId: string;
@@ -17,6 +18,7 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({ loaded }) => {
   const { fps } = useVideoConfig();
   if (!loaded) return null;
   const { video, scenes } = loaded;
+  if (video.style === "pixel") return <PixelVideo loaded={loaded} />;
   const { colors, transitionSeconds } = video;
   const frames = (seconds: number) => Math.round(seconds * fps);
 

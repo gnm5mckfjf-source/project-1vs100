@@ -26,7 +26,7 @@ const layer = z.strictObject({
   fit: z.enum(["free", "cover"]).default("free"), // cover = 画面いっぱい
   x: percent.default(50), // 中心の横位置 (%)
   y: percent.default(42), // 中心の縦位置 (%)
-  width: z.number().positive().default(900), // 表示幅 (px)
+  width: z.number().positive().optional(), // 表示幅 (px)。省略時 900、pixel では原寸×4
   rotate: z.number().default(0),
   flip: z.boolean().default(false),
   opacity: z.number().min(0).max(1).default(1),
@@ -42,6 +42,12 @@ const layer = z.strictObject({
   fadeIn: z.number().min(0).default(0.6),
   fadeOut: z.number().min(0).default(0),
   delay: z.number().min(0).default(0), // 何秒後に登場するか
+  // ↓ style が "pixel" のときだけ有効
+  frames: z.number().int().min(1).default(1), // 横に並べたコマの数
+  frameFps: z.number().positive().default(6), // 1秒に進むコマ数
+  frameStart: z.number().default(0), // コマ送りを始める時刻（秒）。マイナスなら途中のコマから
+  loop: z.boolean().default(true),
+  until: z.number().positive().optional(), // この秒数で消す
 });
 
 const subtitle = z.union([
@@ -64,6 +70,44 @@ const sfx = z.strictObject({
   volume: volume.default(0.6),
 });
 
+// ↓ style が "pixel" のときだけ有効
+const effect = z.strictObject({
+  type: z.enum(["shake", "flash", "burst", "zoom"]),
+  at: z.number().min(0).default(0),
+  seconds: z.number().positive().default(0.45),
+  strength: z.number().min(0).max(3).default(1),
+  color: z.string().default("#ffffff"),
+  x: percent.default(50),
+  y: percent.default(42),
+});
+
+const panel = z.strictObject({
+  heading: z.string().min(1), // 上の帯
+  name: z.string().min(1),
+  y: percent.default(13), // 上端の位置 (%)
+  delay: z.number().min(0).default(0.3),
+  stats: z
+    .array(
+      z.strictObject({
+        label: z.string().min(1),
+        level: z.number().int().min(0).max(10), // ゲージ
+        text: z.string().default(""),
+      }),
+    )
+    .max(5)
+    .default([]),
+});
+
+const label = z.strictObject({
+  text: z.string().min(1),
+  x: percent, // 文字の位置 (%)
+  y: percent,
+  toX: percent, // 指し示す場所 (%)
+  toY: percent,
+  delay: z.number().min(0).default(0.5),
+  accent: z.boolean().default(false),
+});
+
 const scene = z.strictObject({
   id: z.string().min(1),
   narration: z.string().default(""), // VOICEVOX に読ませる日本語
@@ -76,9 +120,13 @@ const scene = z.strictObject({
   layers: z.array(layer).default([]),
   callouts: z.array(callout).default([]),
   sfx: z.array(sfx).default([]),
+  effects: z.array(effect).default([]),
+  panel: panel.optional(),
+  labels: z.array(label).default([]),
 });
 
 export const videoSchema = z.strictObject({
+  style: z.enum(["smooth", "pixel"]).default("smooth"), // pixel = 16bit風ドット絵
   fps: z.number().int().min(24).max(60).default(30),
   targetSeconds: z.number().positive().optional(), // 短いとき間を足して近づける
   transitionSeconds: z.number().min(0).max(1.5).default(0.5),

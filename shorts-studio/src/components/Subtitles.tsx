@@ -5,7 +5,7 @@ import type { LoadedScene, Video } from "../lib/load";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 /** *このように* 囲んだ語をアクセント色にする */
-const highlight = (text: string, accent: string) =>
+export const highlight = (text: string, accent: string) =>
   text.split(/\*([^*]+)\*/).map((part, i) =>
     i % 2 ? (
       <span key={i} style={{ color: accent }}>

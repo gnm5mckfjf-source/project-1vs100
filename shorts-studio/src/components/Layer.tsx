@@ -3,10 +3,10 @@ import type { LayerData } from "../lib/load";
 import { WavyImage } from "./WavyImage";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-type Pose = { scale: number; x: number; y: number; rotate: number };
+export type Pose = { scale: number; x: number; y: number; rotate: number };
 const still: Pose = { scale: 1, x: 0, y: 0, rotate: 0 };
 
-const poses = (layer: LayerData): { from: Pose; to: Pose } => {
+export const poses = (layer: LayerData): { from: Pose; to: Pose } => {
   if (typeof layer.motion === "object") return layer.motion;
   const s = layer.strength;
   const zoom = 1 + 0.16 * s;
@@ -35,6 +35,23 @@ const poses = (layer: LayerData): { from: Pose; to: Pose } => {
   }
 };
 
+export const motionProgress = (
+  layer: LayerData,
+  t: number,
+  sceneSeconds: number,
+) =>
+  interpolate(t, [layer.delay, sceneSeconds + 0.5], [0, 1], {
+    ...clamp,
+    easing: Easing.bezier(0.3, 0.1, 0.4, 1),
+  });
+
+/** 鼓動: 1.1秒ごとに「ドッ、クン」と2回ふくらむ (0〜1) */
+export const heartbeat = (t: number) => {
+  const beat = (t % 1.1) / 1.1;
+  const bump = (at: number) => Math.exp(-(((beat - at) / 0.06) ** 2));
+  return bump(0.15) + 0.6 * bump(0.38);
+};
+
 export const Layer: React.FC<{
   layer: LayerData;
   seed: string;
@@ -44,12 +61,10 @@ export const Layer: React.FC<{
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const cover = layer.fit === "cover";
+  const width = layer.width ?? 900;
 
   const { from, to } = poses(layer);
-  const p = interpolate(t, [layer.delay, sceneSeconds + 0.5], [0, 1], {
-    ...clamp,
-    easing: Easing.bezier(0.3, 0.1, 0.4, 1),
-  });
+  const p = motionProgress(layer, t, sceneSeconds);
   const mix = (key: keyof Pose) => from[key] + (to[key] - from[key]) * p;
 
   // 浮遊: 周期の違う波を重ねて、同じ動きの繰り返しに見せない
@@ -59,10 +74,7 @@ export const Layer: React.FC<{
     (Math.sin(t * 1.3 + phase) * 20 + Math.sin(t * 0.7) * 8) * layer.float;
   const floatRotate = Math.sin(t * 0.8 + phase) * 1.2 * layer.float;
 
-  // 鼓動: 1.1秒ごとに「ドッ、クン」と2回ふくらむ
-  const beat = (t % 1.1) / 1.1;
-  const bump = (at: number) => Math.exp(-(((beat - at) / 0.06) ** 2));
-  const pulse = 1 + layer.pulse * (bump(0.15) + 0.6 * bump(0.38));
+  const pulse = 1 + layer.pulse * heartbeat(t);
 
   const fadeIn = interpolate(
     t,
@@ -84,7 +96,7 @@ export const Layer: React.FC<{
 
   const box: React.CSSProperties = cover
     ? { inset: 0 }
-    : { left: `${layer.x}%`, top: `${layer.y}%`, width: layer.width };
+    : { left: `${layer.x}%`, top: `${layer.y}%`, width };
   const center = cover ? "" : "translate(-50%, -50%) ";
 
   return (
@@ -105,7 +117,7 @@ export const Layer: React.FC<{
       {layer.src === null ? (
         <Missing name={layer.image} />
       ) : layer.wave > 0 && !cover ? (
-        <WavyImage src={layer.src} width={layer.width} amount={layer.wave} />
+        <WavyImage src={layer.src} width={width} amount={layer.wave} />
       ) : (
         <Img
           src={layer.src}
